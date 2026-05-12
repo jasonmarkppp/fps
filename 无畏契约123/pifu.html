@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>皮肤介绍 | 无畏契约 - 战术射击新纪元</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="css/pifu.css"/>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <svg width="50" height="50" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 0C22.385 0 0 22.385 0 50C0 77.615 22.385 100 50 100C77.615 100 100 77.615 100 50C100 22.385 77.615 0 50 0Z" fill="#FF4655"/>
+                        <path d="M70 35H55V20H45V35H30V45H45V65H55V45H70V35Z" fill="#0C0C15"/>
+                    </svg>
+                </div>
+                <div class="logo-text">VALORANT</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">首页</a ></li>
+                    <li class="nav-item"><a href="jieshao.html" class="nav-link">游戏介绍</a ></li>
+                    <li class="nav-item"><a href="yingxiong.html" class="nav-link">英雄介绍</a ></li>
+                    <li class="nav-item"><a href="ditu.html" class="nav-link">地图介绍</a ></li>
+                    <li class="nav-item"><a href="jixie.html" class="nav-link">枪械介绍</a ></li>
+                    <li class="nav-item"><a href="pifu.html" class="nav-link active">皮肤介绍</a ></li>
+                    <li class="nav-item"><a href="zhanshu.html" class="nav-link">战术指南</a ></li>
+                    <li class="nav-item"><a href="saishi.html" class="nav-link">赛事指南</a ></li>
+                    <li class="nav-item"><a href="gaunyu.html" class="nav-link">关于我们</a ></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题区 -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title fade-in">皮肤介绍</h1>
+            <p class="page-subtitle fade-in">探索无畏契约的视觉盛宴 - 每款皮肤都有独特的设计、特效和动画，为你的武器库增添个性色彩</p >
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 皮肤系列导航 -->
+            <div class="skin-series-nav fade-in">
+                <button class="series-btn active" data-series="all">全部皮肤</button>
+                <button class="series-btn" data-series="prime">Prime系列</button>
+                <button class="series-btn" data-series="oni">鬼面系列</button>
+                <button class="series-btn" data-series="glitchpop">故障流行系列</button>
+                <button class="series-btn" data-series="elderflame">远古龙焰系列</button>
+                <button class="series-btn" data-series="reaver">掠夺者系列</button>
+            </div>
+            
+            <!-- 皮肤网格 -->
+            <div class="skin-grid" id="skin-grid">
+                <!-- Prime系列 -->
+                <div class="skin-card fade-in" data-series="prime" data-id="1">
+                    <div class="skin-image">
+                        <img src="images/微信图片_20251211224451_6321_15.jpg" alt="Prime Phantom">
+                        <div class="skin-rarity select-edition">精选版</div>
+                    </div>
+                    <div class="skin-info">
+                        <div class="skin-name">
+                            <span>Prime 幻影</span>
+                        </div>
+                        <div class="skin-series">
+                            <i class="fas fa-palette"></i>
+                            <span>Prime系列</span>
+                        </div>
+                        <p class="skin-desc">未来科技风格的幻影步枪皮肤，拥有独特的金色装饰和科幻音效，击杀敌人时有特殊视觉效果。</p >
+                        <div class="skin-features">
+                            <span class="feature-tag">自定义音效</span>
+                            <span class="feature-tag">击杀特效</span>
+                            <span class="feature-tag">检视动画</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skin-card fade-in" data-series="prime" data-id="2">
+                    <div class="skin-image">
+                        <img src="images/微信图片_20251211224452_6322_15.jpg" alt="Prime Vandal">
+                        <div class="skin-rarity select-edition">精选版</div>
+                    </div>
+                    <div class="skin-info">
+                        <div class="skin-name">
+                            <span>Prime 暴徒</span>
+                        </div>
+                        <div class="skin-series">
+                            <i class="fas fa-palette"></i>
+                             <span>Prime系列</span>
+                        </div>
+                        <p class="skin-desc">同系列的暴徒步枪皮肤，采用相同的未来科技设计语言，枪身有动态光效，换弹时有特殊动画。</p >
+                        <div class="skin-features">
+                            <span class="feature-tag">动态光效</span>
+                            <span class="feature-tag">换弹动画</span>
+                            <span class="feature-tag">自定义音效</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 鬼面系列 -->
+                <div class="skin-card fade-in" data-series="oni" data-id="3">
+                    <div class="skin-image">
+                        <img src="images/微信图片_20251211224453_6323_15.jpg" alt="Oni Phantom">
+                        <div class="skin-rarity premium">高级版</div>
+                    </div>
+                    <div class="skin-info">
+                        <div class="skin-name">
+                            <span>鬼面 幻影</span>
+                        </div>
+                        <div class="skin-series">
+                            <i class="fas fa-palette"></i>
+                            <span>鬼面系列</span>
+                        </div>
+                        <p class="skin-desc">日本鬼怪主题的幻影步枪皮肤，枪身有鬼面装饰和传统日式图案，射击时有特殊的音效和粒子效果。</p >
+                        <div class="skin-features">
+                            <span class="feature-tag">日式主题</span>
+                            <span class="feature-tag">粒子特效</span>
+                            <span class="feature-tag">独特检视</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 故障流行系列 -->
+                <div class="skin-card fade-in" data-series="glitchpop" data-id="4">
+                    <div class="skin-image">
+                        <img src="images/微信图片_20251211224454_6324_15.jpg" alt="Glitchpop Phantom">
+                        <div class="skin-rarity premium">高级版</div>
+                    </div>
+                    <div class="skin-info">
+                        <div class="skin-name">
+                            <span>故障流行 幻影</span>
+                        </div>
+                        <div class="skin-series">
+                            <i class="fas fa-palette"></i>
+                            <span>故障流行系列</span>
+                        </div>
+                        <p class="skin-desc">赛博朋克风格的幻影步枪皮肤，拥有霓虹色彩和故障特效，击杀敌人时有特殊的数字爆炸效果。</p >
+                        <div class="skin-features">
+                            <span class="feature-tag">霓虹色彩</span>
+                            <span class="feature-tag">故障特效</span>
+                            <span class="feature-tag">击杀特效</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 远古龙焰系列 -->
+                <div class="skin-card fade-in" data-series="elderflame" data-id="5">
+                    <div class="skin-image">
+                        <img src="images/微信图片_20251211224448_6318_15.jpg" alt="Elderflame Vandal">
+                        <div class="skin-rarity deluxe">豪华版</div>
+                    </div>
+                    <div class="skin-info">
+                        <div class="skin-name">
+                            <span>远古龙焰 暴徒</span>
+                        </div>
+                        <div class="skin-series">
+                            <i class="fas fa-palette"></i>
+                            <span>远古龙焰系列</span>
+                        </div>
+                        <p class="skin-desc">龙主题的暴徒步枪皮肤，枪身设计成龙形，射击时龙眼会发光，换弹时龙会喷出火焰。</p >
+                        <div class="skin-features">
+                            <span class="feature-tag">龙形设计</span>
+                            <span class="feature-tag">火焰特效</span>
+                            <span class="feature-tag">全动画</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 掠夺者系列 -->
+                <div class="skin-card fade-in" data-series="reaver" data-id="6">
+                    <div class="skin-image">
+                        <img src="images/微信图片_20251211224455_6325_15.jpg" alt="Reaver Operator">
+                        <div class="skin-rarity exclusive">专属版</div>
+                    </div>
+                    <div class="skin-info">
+                        <div class="skin-name">
+                            <span>掠夺者 战神</span>
+                        </div>
+                        <div class="skin-series">
+                            <i class="fas fa-palette"></i>
+                            <span>掠夺者系列</span>
+                        </div>
+                        <p class="skin-desc">暗黑风格的战神狙击枪皮肤，枪身有骷髅装饰和紫色能量流动，开镜时有独特的视觉效果。</p >
+                        <div class="skin-features">
+                            <span class="feature-tag">暗黑主题</span>
+                            <span class="feature-tag">能量流动</span>
+                            <span class="feature-tag">开镜特效</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 皮肤系列介绍 -->
+            <section class="series-showcase fade-in">
+                <h2>热门皮肤系列</h2>
+                <div class="series-cards">
+                    <div class="series-card">
+                        <div class="series-card-content">
+                            <h3>Prime系列</h3>
+                            <p>未来科技风格的皮肤系列，采用金色和黑色配色，拥有科幻音效和击杀特效。这是游戏中最受欢迎的皮肤系列之一。</p >
+                            <span class="series-theme">未来科技</span>
+                        </div>
+                    </div>
+                    
+                    <div class="series-card">
+                        <div class="series-card-content">
+                            <h3>鬼面系列</h3>
+                            <p>日本传统文化主题的皮肤系列，融合了鬼怪面具和传统日式图案，拥有独特的音效和粒子特效。</p >
+                            <span class="series-theme">日本传统</span>
+                        </div>
+                    </div>
+                    
+                    <div class="series-card">
+                        <div class="series-card-content">
+                            <h3>故障流行系列</h3>
+                            <p>赛博朋克风格的皮肤系列，采用霓虹色彩和故障特效设计，拥有数字爆炸击杀特效和电子音效。</p >
+                            <span class="series-theme">赛博朋克</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 皮肤详情模态框 -->
+    <div class="skin-modal" id="skin-modal">
+        <div class="modal-content">
+            <div class="close-modal" id="close-modal">&times;</div>
+            <div class="modal-header">
+                <h2 id="modal-skin-name">皮肤名称</h2>
+                <p id="modal-skin-desc">皮肤描述</p >
+            </div>
+            <div class="modal-body">
+                <!-- Prime Phantom详情 -->
+                <div id="skin-detail-1" class="skin-detail-content" style="display: none;">
+                    <div class="skin-showcase">
+                        <div class="skin-preview">
+                            <img src="images/微信图片_20251211224451_6321_15.jpg" alt="Prime Phantom主视图">
+                            <div class="skin-variants">
+                            </div>
+                        </div>
+                        <div class="skin-details">
+                            <h3>皮肤详情</h3>
+                            <ul class="details-list">
+                                <li><i class="fas fa-dollar-sign"></i> <strong>价格：</strong> 2,175 VP</li>
+                                <li><i class="fas fa-layer-group"></i> <strong>稀有度：</strong> 精选版</li>
+                                <li><i class="fas fa-calendar"></i> <strong>上线时间：</strong> 2020年6月</li>
+                                <li><i class="fas fa-cube"></i> <strong>包含武器：</strong> 幻影、暴徒、鬼魅、战神、刀</li>
+                                <li><i class="fas fa-paint-brush"></i> <strong>设计主题：</strong> 未来科技</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="effects-showcase">
+                        <h3>特效展示</h3>
+                        <div class="effects-grid">
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-volume-up"></i>
+                                </div>
+                                <h4>自定义音效</h4>
+                                <p>独特的科幻风格射击音效和换弹音效，与其他皮肤明显不同。</p >
+                            </div>
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h4>击杀特效</h4>
+                                <p>击杀敌人时会出现金色能量爆炸效果，屏幕会有轻微震动。</p >
+                            </div>
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <h4>检视动画</h4>
+                                <p>检视武器时会展示枪身的金色装饰和动态光效。</p >
+                            </div>
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <h4>多种配色</h4>
+                                <p>提供金色、黑色和白色三种配色方案，满足不同审美需求。</p >
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="acquisition-methods">
+                        <h3>获取方式</h3>
+                        <div class="methods-grid">
+                            <div class="method-item">
+                                <h4><i class="fas fa-shopping-cart"></i> 商店购买</h4>
+                                <p>在游戏商店中直接购买，价格2,175 VP。</p >
+                                <ul>
+                                    <li>每日商店随机刷新</li>
+                                    <li>夜市活动中可能打折</li>
+                                    <li>套装购买有优惠</li>
+                                </ul>
+                            </div>
+                            <div class="method-item">
+                                <h4><i class="fas fa-gift"></i> 战斗通行证</h4>
+                                <p>通过购买并升级战斗通行证获得。</p >
+                                <ul>
+                                    <li>第50级解锁基础版本</li>
+                                    <li>升级可获得不同配色</li>
+                                    <li>需要购买高级通行证</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Prime Vandal详情 -->
+                <div id="skin-detail-2" class="skin-detail-content" style="display: none;">
+                    <div class="skin-showcase">
+                        <div class="skin-preview">
+                            <img src="images/微信图片_20251211224452_6322_15.jpg" alt="Prime Vandal主视图">
+                            <div class="skin-variants">
+                                <div class="variant-item active">
+                                    <img src="images/微信图片_20251211152116_6267_15.jpg" alt="金色版本">
+                                </div>
+                                <div class="variant-item">
+                                    <img src="https://images.unsplash.com/photo-1543857778-c4a1a569e388?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="黑色版本">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skin-details">
+                            <h3>皮肤详情</h3>
+                            <ul class="details-list">
+                                <li><i class="fas fa-dollar-sign"></i> <strong>价格：</strong> 2,175 VP</li>
+                                <li><i class="fas fa-layer-group"></i> <strong>稀有度：</strong> 精选版</li>
+                                <li><i class="fas fa-calendar"></i> <strong>上线时间：</strong> 2020年6月</li>
+                                <li><i class="fas fa-cube"></i> <strong>包含武器：</strong> Prime系列全套</li>
+                                <li><i class="fas fa-paint-brush"></i> <strong>设计主题：</strong> 未来科技</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="effects-showcase">
+                        <h3>特效展示</h3>
+                        <div class="effects-grid">
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-volume-up"></i>
+                                </div>
+                                <h4>科幻音效</h4>
+                                <p>射击和换弹时有独特的电子音效，声音清晰且有辨识度。</p >
+                            </div>
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <h4>动态光效</h4>
+                                <p>枪身有流动的金色光效，会根据射击频率改变亮度。</p >
+                            </div>
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                                <h4>换弹动画</h4>
+                                <p>换弹时有独特的机械动画，枪身部件会展开和重组。</p >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Oni Phantom详情 -->
+                <div id="skin-detail-3" class="skin-detail-content" style="display: none;">
+                    <div class="skin-showcase">
+                        <div class="skin-preview">
+                            <img src="images/微信图片_20251211224453_6323_15.jpg" alt="Oni Phantom主视图">
+                        </div>
+                        <div class="skin-details">
+                            <h3>皮肤详情</h3>
+                            <ul class="details-list">
+                                <li><i class="fas fa-dollar-sign"></i> <strong>价格：</strong> 1,775 VP</li>
+                                <li><i class="fas fa-layer-group"></i> <strong>稀有度：</strong> 高级版</li>
+                                <li><i class="fas fa-calendar"></i> <strong>上线时间：</strong> 2020年10月</li>
+                                <li><i class="fas fa-cube"></i> <strong>包含武器：</strong> 幻影、短管、战神</li>
+                                <li><i class="fas fa-paint-brush"></i> <strong>设计主题：</strong> 日本传统</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="effects-showcase">
+                        <h3>特效展示</h3>
+                        <div class="effects-grid">
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-mask"></i>
+                                </div>
+                                <h4>鬼面装饰</h4>
+                                <p>枪身有精致的鬼怪面具装饰，检视时会有特殊动画。</p >
+                            </div>
+                            <div class="effect-item">
+                                <div class="effect-icon">
+                                    <i class="fas fa-spray-can"></i>
+                                </div>
+                                <h4>粒子特效</h4>
+                                <p>射击时会出现日本传统风格的粒子效果，如樱花花瓣。</p >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-text">VALORANT</div>
+                    <p class="footer-desc">无畏契约是由Riot Games开发的一款免费多人第一人称射击游戏。本网站为粉丝创作，非官方性质。</p >
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-qq"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-bilibili"></i></a >
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>游戏相关</h3>
+                        <ul>
+                            <li><a href="jieshao.html">游戏介绍</a ></li>
+                            <li><a href="yingxiong.html">英雄介绍</a ></li>
+                            <li><a href="ditu.html">地图介绍</a ></li>
+                            <li><a href="jixie.html">枪械介绍</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>内容指南</h3>
+                        <ul>
+                            <li><a href="pifu.html">皮肤介绍</a ></li>
+                            <li><a href="zhanshu.html">战术指南</a ></li>
+                            <li><a href="saishi.html">赛事指南</a ></li>
+                            <li><a href="gaunyu.html">关于我们</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>支持帮助</h3>
+                        <ul>
+                            <li><a href="#">常见问题</a ></li>
+                            <li><a href="#">客服中心</a ></li>
+                            <li><a href="#">社区论坛</a ></li>
+                            <li><a href="#">隐私政策</a ></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 无畏契约粉丝网站. 本网站内容仅供学习交流使用。</p >
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化皮肤页面
+        document.addEventListener('DOMContentLoaded', function() {
+            const skinGrid = document.getElementById('skin-grid');
+            const skinModal = document.getElementById('skin-modal');
+            const closeModal = document.getElementById('close-modal');
+            const skinDetailContents = document.querySelectorAll('.skin-detail-content');
+            // 导航高亮效果
+            const navLinks = document.querySelectorAll('.nav-link');
+            const currentPage = window.location.pathname.split('/').pop() || 'skins.html';
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+                
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 皮肤系列筛选
+            const seriesBtns = document.querySelectorAll('.series-btn');
+            seriesBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    seriesBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const series = this.dataset.series;
+                    filterSkins(series);
+                });
+            });
+            
+            // 筛选皮肤函数
+            function filterSkins(series) {
+                const skinCards = document.querySelectorAll('.skin-card');
+                
+                skinCards.forEach(card => {
+                    if (series === 'all' || card.dataset.series === series) {
+                        card.style.display = 'block';
+                        // 添加渐入动画
+                        card.classList.add('fade-in');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // 添加滚动动画
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('fade-in');
+                        }
+                    });
+                }, observerOptions);
+                
+                document.querySelectorAll('.skin-card').forEach(card => {
+                    if (card.style.display !== 'none') {
+                        observer.observe(card);
+                    }
+                });
+            }
+            
+            // 打开皮肤详情模态框
+            function openSkinModal(skinId) {
+                // 隐藏所有皮肤详情内容
+                skinDetailContents.forEach(content => {
+                    content.style.display = 'none';
+                });
+                
+                // 显示对应的皮肤详情
+                const skinDetail = document.getElementById(`skin-detail-${skinId}`);
+                if (skinDetail) {
+                    skinDetail.style.display = 'block';
+                    
+                    // 设置皮肤名称和描述（根据实际皮肤数据）
+                    const skinCard = document.querySelector(`.skin-card[data-id="${skinId}"]`);
+                    if (skinCard) {
+                        const skinName = skinCard.querySelector('.skin-name span').textContent;
+                        const skinDesc = skinCard.querySelector('.skin-desc').textContent;
+                        
+                        document.getElementById('modal-skin-name').textContent = skinName;
+                        document.getElementById('modal-skin-desc').textContent = skinDesc;
+                    }
+                }
+                
+                // 显示模态框
+                skinModal.classList.add('modal-show');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // 为皮肤卡片添加点击事件
+            document.querySelectorAll('.skin-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const skinId = this.dataset.id;
+                    openSkinModal(skinId);
+                });
+            });
+            
+            // 为变体选择添加点击事件
+            document.querySelectorAll('.variant-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    // 移除所有active类
+                    this.parentElement.querySelectorAll('.variant-item').forEach(i => {
+                        i.classList.remove('active');
+                    });
+                    
+                    // 为当前项添加active类
+                    this.classList.add('active');
+                    
+                    // 这里可以添加切换主图片的逻辑
+                    // 例如：const mainImg = this.closest('.skin-preview').querySelector('img');
+                    // mainImg.src = this.querySelector('img').src.replace('200', '1000');
+                });
+            });
+            
+            // 关闭皮肤详情模态框
+            closeModal.addEventListener('click', () => {
+                skinModal.classList.remove('modal-show');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // 点击模态框外部关闭
+            skinModal.addEventListener('click', (e) => {
+                if (e.target === skinModal) {
+                    skinModal.classList.remove('modal-show');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // 滚动时头部透明度变化
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.98)';
+                } else {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.95)';
+                }
+            });
+            
+            // 初始添加滚动动画
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.skin-card, .series-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

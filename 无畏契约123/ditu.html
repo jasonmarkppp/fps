@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地图介绍 | 无畏契约 - 战术射击新纪元</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" type="text/css" href="css/ditu.css"/>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <svg width="50" height="50" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 0C22.385 0 0 22.385 0 50C0 77.615 22.385 100 50 100C77.615 100 100 77.615 100 50C100 22.385 77.615 0 50 0Z" fill="#FF4655"/>
+                        <path d="M70 35H55V20H45V35H30V45H45V65H55V45H70V35Z" fill="#0C0C15"/>
+                    </svg>
+                </div>
+                <div class="logo-text">VALORANT</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">首页</a ></li>
+                    <li class="nav-item"><a href="jieshao.html" class="nav-link">游戏介绍</a ></li>
+                    <li class="nav-item"><a href="yingxiong.html" class="nav-link">英雄介绍</a ></li>
+                    <li class="nav-item"><a href="ditu.html" class="nav-link active">地图介绍</a ></li>
+                    <li class="nav-item"><a href="jixie.html" class="nav-link">枪械介绍</a ></li>
+                    <li class="nav-item"><a href="pifu.html" class="nav-link">皮肤介绍</a ></li>
+                    <li class="nav-item"><a href="zhanshu.html" class="nav-link">战术指南</a ></li>
+                    <li class="nav-item"><a href="saishi.html" class="nav-link">赛事指南</a ></li>
+                    <li class="nav-item"><a href="gaunyu.html" class="nav-link">关于我们</a ></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题区 -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title fade-in">地图介绍</h1>
+            <p class="page-subtitle fade-in">探索无畏契约的战术舞台 - 每张地图都有独特的布局、机制和战术要点，为比赛带来无限可能性</p >
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 地图筛选导航 -->
+            <div class="map-filter-nav fade-in">
+                <button class="filter-btn active" data-filter="all">全部地图</button>
+                <button class="filter-btn" data-filter="standard">标准地图</button>
+                <button class="filter-btn" data-filter="rotation">轮换地图</button>
+                <button class="filter-btn" data-filter="esports">赛事地图</button>
+            </div>
+            
+            <!-- 地图网格 -->
+            <div class="map-grid" id="map-grid">
+                <!-- 地图卡片将通过JavaScript动态生成 -->
+            </div>
+            
+            <!-- 地图比较部分 -->
+            <section class="map-comparison fade-in">
+                <h2 class="comparison-title">地图对比</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>地图名称</th>
+                            <th>炸弹点</th>
+                            <th>地图大小</th>
+                            <th>复杂程度</th>
+                            <th>偏重风格</th>
+                            <th>加入时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-body">
+                        <!-- 对比数据将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <!-- 地图详情模态框 -->
+    <div class="map-modal" id="map-modal">
+        <div class="modal-content">
+            <div class="close-modal" id="close-modal">&times;</div>
+            <div class="modal-header">
+                <h2 id="modal-map-name">地图名称</h2>
+                <p id="modal-map-desc">地图描述</p >
+            </div>
+            <div class="modal-body">
+                <!-- 地图布局展示 -->
+                <div class="map-layout-container">
+                    <div class="map-preview">
+                        <div id="map-display"></div>
+                    </div>
+                    <div class="map-key-locations">
+                        <h3 class="key-locations-title">关键位置</h3>
+                        <div class="key-locations-list" id="key-locations">
+                            <!-- 关键位置将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 战术要点 -->
+                <h3 class="modal-section-title">战术要点</h3>
+                <div class="tactical-points" id="tactical-points">
+                    <!-- 战术要点将通过JavaScript动态生成 -->
+                </div>
+                
+                <!-- 地图数据 -->
+                <h3 class="modal-section-title">地图数据</h3>
+                <div class="map-stats" id="map-stats">
+                    <!-- 地图数据将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-text">VALORANT</div>
+                    <p class="footer-desc">无畏契约是由Riot Games开发的一款免费多人第一人称射击游戏。本网站为粉丝创作，非官方性质。</p >
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-qq"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-bilibili"></i></a >
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>游戏相关</h3>
+                        <ul>
+                            <li><a href="jieshao.html">游戏介绍</a ></li>
+                            <li><a href="yingxiong.html">英雄介绍</a ></li>
+                            <li><a href="ditu.html">地图介绍</a ></li>
+                            <li><a href="jixie.html">枪械介绍</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>内容指南</h3>
+                        <ul>
+                            <li><a href="pifu.html">皮肤介绍</a ></li>
+                            <li><a href="zhanshu.html">战术指南</a ></li>
+                            <li><a href="saishi.html">赛事指南</a ></li>
+                            <li><a href="gaunyu.html">关于我们</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>支持帮助</h3>
+                        <ul>
+                            <li><a href="#">常见问题</a ></li>
+                            <li><a href="#">客服中心</a ></li>
+                            <li><a href="#">社区论坛</a ></li>
+                            <li><a href="#">隐私政策</a ></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 无畏契约粉丝网站. 本网站内容仅供学习交流使用。</p >
+            </div>
+        </div>
+    </footer>
+
+    <!-- 地图数据 -->
+    <script>
+        const mapsData = [
+            {
+                id: 1,
+                name: "绑定",
+                location: "摩洛哥，马拉喀什",
+                type: "standard",
+                description: "经典的双炸弹点地图，以狭窄通道和近距离战斗闻名。地图中央的传送门是特色机制，可以快速在不同区域间移动。",
+                image: "images/微信图片_20251211224441_6310_15.jpg",
+                features: ["传送门", "狭窄通道", "近距离战斗", "双炸弹点"],
+                bombSites: 2,
+                mapSize: "中型",
+                complexity: 8,
+                playstyle: "近距离交战",
+                releaseDate: "2020-06-02",
+                keyLocations: [
+                    { name: "A点", description: "露天炸弹点，有多个入口和防守位置" },
+                    { name: "B点", description: "室内炸弹点，空间狭窄适合近距离战斗" },
+                    { name: "中路", description: "地图中心区域，有传送门连接两侧" },
+                    { name: "浴室", description: "连接A点和中路的狭窄通道" },
+                    { name: "B长廊", description: "通向B点的长直通道，适合狙击" }
+                ],
+                tacticalPoints: {
+                    attack: [
+                        "利用传送门快速转移攻击重点",
+                        "控制中路可以同时给A点和B点施加压力",
+                        "使用烟雾和闪光弹清点，尤其是浴室和B长廊",
+                        "快速占领A点后可以从多个角度防守"
+                    ],
+                    defense: [
+                        "利用狭窄通道的优势进行防守",
+                        "在中路布置信息收集技能",
+                        "B点适合放置陷阱和延迟技能",
+                        "防守方可以利用传送门快速回防"
+                    ],
+                    general: [
+                        "地图较小，注意脚步声和技能音效",
+                        "掌握传送门的使用时机至关重要",
+                        "经济管理在这张地图上尤为重要",
+                        "团队协作比个人能力更重要"
+                    ]
+                },
+                stats: {
+                    avgRoundTime: "1分45秒",
+                    winRateAttack: "48%",
+                    winRateDefense: "52%",
+                    popularity: "85%"
+                },
+                recommendedHeroes: [
+                    { name: "布雷奇", reason: "地震技能适合狭窄通道", image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "菲尼克斯", reason: "火墙可以分割狭窄空间", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "瑟符", reason: "无人机适合侦察狭窄区域", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "贤者", reason: "治疗和屏障在近距离战斗中很重要", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" }
+                ],
+                mapCoordinates: [
+                    { lat: 35, lng: 25, title: "A点" },
+                    { lat: 65, lng: 25, title: "B点" },
+                    { lat: 50, lng: 50, title: "中路传送门" },
+                    { lat: 30, lng: 40, title: "浴室" },
+                    { lat: 70, lng: 40, title: "B长廊" },
+                    { lat: 50, lng: 70, title: "进攻方出生点" },
+                    { lat: 50, lng: 30, title: "防守方出生点" }
+                ]
+            },
+            {
+                id: 2,
+                name: "极地寒港",
+                location: "北极地区",
+                type: "standard",
+                description: "寒冷环境下的三炸弹点地图，以开阔空间和长距离交战为特色。地图中的可破坏门和绳索是独特机制。",
+                image: "images/微信图片_20251211224442_6311_15.jpg",
+                features: ["可破坏门", "绳索", "三炸弹点", "长距离交战"],
+                bombSites: 3,
+                mapSize: "大型",
+                complexity: 9,
+                playstyle: "混合交战",
+                releaseDate: "2021-01-12",
+                keyLocations: [
+                    { name: "A点", description: "露天炸弹点，有绳索可以快速上下" },
+                    { name: "B点", description: "室内炸弹点，有可破坏的门" },
+                    { name: "C点", description: "半露天炸弹点，空间开阔" },
+                    { name: "雪地", description: "地图中央的开阔区域，适合长距离交战" },
+                    { name: "隧道", description: "连接B点和C点的地下通道" }
+                ],
+                tacticalPoints: {
+                    attack: [
+                        "利用绳索快速占领高点优势",
+                        "可破坏的门可以创造新的进攻路线",
+                        "三炸弹点需要灵活的战术转换",
+                        "控制雪地可以给所有炸弹点施加压力"
+                    ],
+                    defense: [
+                        "利用长距离优势进行防守",
+                        "在可破坏门后布置陷阱",
+                        "合理分配防守人员到三个炸弹点",
+                        "使用绳索快速转移防守位置"
+                    ],
+                    general: [
+                        "地图较大，注意团队沟通和信息收集",
+                        "掌握可破坏门的时机和使用",
+                        "经济局可以考虑放弃一个炸弹点",
+                        "狙击手在这张地图上有很大优势"
+                    ]
+                },
+                stats: {
+                    avgRoundTime: "2分10秒",
+                    winRateAttack: "45%",
+                    winRateDefense: "55%",
+                    popularity: "78%"
+                },
+                recommendedHeroes: [
+                    { name: "杰特", reason: "高机动性适合大范围转移", image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "瑟符", reason: "侦察能力在开阔地图中很重要", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "幽影", reason: "潜行能力适合侧翼包抄", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "贤者", reason: "治疗和缓速在开阔区域很有用", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" }
+                ],
+                mapCoordinates: [
+                    { lat: 25, lng: 25, title: "A点" },
+                    { lat: 50, lng: 25, title: "B点" },
+                    { lat: 75, lng: 25, title: "C点" },
+                    { lat: 50, lng: 50, title: "雪地中央" },
+                    { lat: 40, lng: 60, title: "隧道入口" },
+                    { lat: 60, lng: 60, title: "隧道出口" },
+                    { lat: 50, lng: 80, title: "进攻方出生点" },
+                    { lat: 50, lng: 20, title: "防守方出生点" }
+                ]
+            },
+            {
+                id: 3,
+                name: "天漠之峡",
+                location: "中东沙漠",
+                type: "standard",
+                description: "沙漠环境下的双炸弹点地图，以垂直空间和多层结构为特色。地图中的绳索和单向通道增加了战术深度。",
+                image: "images/微信图片_20251211224443_6312_15.jpg",
+                features: ["垂直空间", "多层结构", "绳索", "单向通道"],
+                bombSites: 2,
+                mapSize: "中型偏大",
+                complexity: 9,
+                playstyle: "垂直交战",
+                releaseDate: "2021-04-27",
+                keyLocations: [
+                    { name: "A点", description: "多层结构炸弹点，有绳索连接上下层" },
+                    { name: "B点", description: "开阔炸弹点，有多个入口和防守位置" },
+                    { name: "中路", description: "多层通道，有绳索和单向门" },
+                    { name: "塔楼", description: "地图最高点，可以俯瞰大部分区域" },
+                    { name: "地下通道", description: "连接A点和中路的隐蔽通道" }
+                ],
+                tacticalPoints: {
+                    attack: [
+                        "利用垂直空间从高处进攻",
+                        "控制塔楼可以获得巨大视野优势",
+                        "使用绳索快速上下转移",
+                        "地下通道可以用于隐蔽推进"
+                    ],
+                    defense: [
+                        "利用高处优势进行防守",
+                        "在单向通道布置陷阱",
+                        "防守方可以快速在炸弹点间转移",
+                        "控制塔楼可以延迟进攻方推进"
+                    ],
+                    general: [
+                        "注意垂直空间的声音线索",
+                        "掌握绳索的使用时机",
+                        "经济管理在这张地图上很重要",
+                        "信息收集技能有巨大价值"
+                    ]
+                },
+                stats: {
+                    avgRoundTime: "2分05秒",
+                    winRateAttack: "47%",
+                    winRateDefense: "53%",
+                    popularity: "82%"
+                },
+                recommendedHeroes: [
+                    { name: "杰特", reason: "高机动性适合垂直空间", image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "布雷奇", reason: "地震技能适合多层结构", image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "贤者", reason: "屏障可以阻挡垂直视线", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "幽影", reason: "潜行能力适合多层地图", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" }
+                ],
+                mapCoordinates: [
+                    { lat: 30, lng: 30, title: "A点上层" },
+                    { lat: 30, lng: 40, title: "A点下层" },
+                    { lat: 70, lng: 35, title: "B点" },
+                    { lat: 50, lng: 50, title: "中路" },
+                    { lat: 40, lng: 60, title: "塔楼" },
+                    { lat: 60, lng: 60, title: "地下通道" },
+                    { lat: 50, lng: 80, title: "进攻方出生点" },
+                    { lat: 50, lng: 20, title: "防守方出生点" }
+                ]
+            },
+            {
+                id: 4,
+                name: "裂变峡谷",
+                location: "美国西南部",
+                type: "rotation",
+                description: "峡谷环境下的双炸弹点地图，以开阔空间和长距离交战为特色。地图中的可升降平台是独特机制。",
+                image: "images/微信图片_20251211224444_6313_15.jpg",
+                features: ["可升降平台", "开阔空间", "长距离交战", "双炸弹点"],
+                bombSites: 2,
+                mapSize: "大型",
+                complexity: 7,
+                playstyle: "长距离交战",
+                releaseDate: "2021-06-22",
+                keyLocations: [
+                    { name: "A点", description: "峡谷中的炸弹点，有可升降平台" },
+                    { name: "B点", description: "山洞内的炸弹点，空间相对封闭" },
+                    { name: "中路", description: "开阔的峡谷通道，适合狙击" },
+                    { name: "塔楼", description: "地图高点，可以控制中路和A点" },
+                    { name: "山洞通道", description: "连接B点和中路的隐蔽通道" }
+                ],
+                tacticalPoints: {
+                    attack: [
+                        "利用可升降平台创造进攻路线",
+                        "控制塔楼可以获得视野优势",
+                        "使用烟雾和闪光弹掩护推进",
+                        "山洞通道可以用于隐蔽推进"
+                    ],
+                    defense: [
+                        "利用长距离优势进行防守",
+                        "在可升降平台布置陷阱",
+                        "防守方可以快速在炸弹点间转移",
+                        "控制塔楼可以延迟进攻方推进"
+                    ],
+                       general: [
+                        "地图开阔，注意暴露位置",
+                        "掌握可升降平台的使用时机",
+                        "狙击手在这张地图上有优势",
+                        "团队沟通和信息收集很重要"
+                    ]
+                },
+                stats: {
+                    avgRoundTime: "2分15秒",
+                    winRateAttack: "46%",
+                    winRateDefense: "54%",
+                    popularity: "72%"
+                },
+                recommendedHeroes: [
+                    { name: "瑟符", reason: "侦察能力在开阔地图中很重要", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "贤者", reason: "缓速和屏障在开阔区域很有用", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "菲尼克斯", reason: "火墙可以分割开阔空间", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "布雷奇", reason: "地震技能适合控制开阔区域", image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" }
+                ],
+                mapCoordinates: [
+                    { lat: 35, lng: 30, title: "A点" },
+                    { lat: 65, lng: 30, title: "B点" },
+                    { lat: 50, lng: 50, title: "中路" },
+                    { lat: 40, lng: 40, title: "塔楼" },
+                    { lat: 60, lng: 40, title: "山洞入口" },
+                    { lat: 50, lng: 70, title: "进攻方出生点" },
+                    { lat: 50, lng: 30, title: "防守方出生点" }
+                ]
+            },
+            {
+                id: 5,
+                name: "霓虹町",
+                location: "日本，东京",
+                type: "esports",
+                description: "都市环境下的三炸弹点地图，以狭窄街道和近距离战斗为特色。地图中的可破坏墙壁和绳索是独特机制。",
+                image: "images/微信图片_20251211224445_6314_15.jpg",
+                features: ["可破坏墙壁", "绳索", "三炸弹点", "近距离战斗"],
+                bombSites: 3,
+                mapSize: "中型",
+                complexity: 10,
+                playstyle: "混合交战",
+                releaseDate: "2022-01-11",
+                keyLocations: [
+                    { name: "A点", description: "街道炸弹点，有可破坏的墙壁" },
+                    { name: "B点", description: "室内炸弹点，空间狭窄" },
+                    { name: "C点", description: "屋顶炸弹点，有绳索连接" },
+                    { name: "市场", description: "地图中央的开阔区域，连接所有炸弹点" },
+                    { name: "小巷", description: "狭窄的通道，适合近距离战斗" }
+                ],
+                tacticalPoints: {
+                    attack: [
+                        "利用可破坏墙壁创造新的进攻路线",
+                        "控制市场可以给所有炸弹点施加压力",
+                        "使用绳索快速占领屋顶优势",
+                        "小巷可以用于隐蔽推进"
+                    ],
+                    defense: [
+                        "利用狭窄街道的优势进行防守",
+                        "在可破坏墙壁后布置陷阱",
+                        "合理分配防守人员到三个炸弹点",
+                        "使用绳索快速转移防守位置"
+                    ],
+                    general: [
+                        "地图复杂，需要良好的团队沟通",
+                        "掌握可破坏墙壁的时机和使用",
+                        "经济局可以考虑放弃一个炸弹点",
+                        "信息收集技能有巨大价值"
+                    ]
+                },
+                stats: {
+                    avgRoundTime: "2分20秒",
+                    winRateAttack: "44%",
+                    winRateDefense: "56%",
+                    popularity: "88%"
+                },
+                recommendedHeroes: [
+                    { name: "杰特", reason: "高机动性适合复杂地图", image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "幽影", reason: "潜行能力适合都市环境", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "瑟符", reason: "侦察能力在复杂地图中很重要", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" },
+                    { name: "布雷奇", reason: "地震技能适合控制狭窄区域", image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" }
+                ],
+                mapCoordinates: [
+                    { lat: 25, lng: 30, title: "A点" },
+                    { lat: 50, lng: 30, title: "B点" },
+                    { lat: 75, lng: 30, title: "C点" },
+                    { lat: 50, lng: 50, title: "市场中央" },
+                    { lat: 30, lng: 60, title: "小巷入口" },
+                    { lat: 70, lng: 60, title: "小巷出口" },
+                    { lat: 50, lng: 80, title: "进攻方出生点" },
+                    { lat: 50, lng: 20, title: "防守方出生点" }
+                ]
+            }
+        ];
+    </script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 初始化地图网格
+        document.addEventListener('DOMContentLoaded', function() {
+            const mapGrid = document.getElementById('map-grid');
+            const mapModal = document.getElementById('map-modal');
+            const closeModal = document.getElementById('close-modal');
+            let currentMap = null;
+            let mapInstance = null;
+            
+            // 导航高亮效果
+            const navLinks = document.querySelectorAll('.nav-link');
+            const currentPage = window.location.pathname.split('/').pop() || 'maps.html';
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+                
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 渲染地图卡片
+            function renderMaps(filter = 'all') {
+                mapGrid.innerHTML = '';
+                
+                const filteredMaps = filter === 'all' 
+                    ? mapsData 
+                    : mapsData.filter(map => map.type === filter);
+                
+                filteredMaps.forEach(map => {
+                    const mapCard = document.createElement('div');
+                    mapCard.className = 'map-card fade-in';
+                    mapCard.dataset.id = map.id;
+                    
+                    mapCard.innerHTML = `
+                        <div class="map-image">
+                            <img src="${map.image}" alt="${map.name}">
+                            <div class="map-type">${getMapTypeText(map.type)}</div>
+                        </div>
+                        <div class="map-info">
+                            <div class="map-name">
+                                <span>${map.name}</span>
+                            </div>
+                            <div class="map-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${map.location}</span>
+                            </div>
+                            <p class="map-desc">${map.description}</p >
+                            <div class="map-features">
+                                ${map.features.map(feature => `
+                                    <span class="feature-tag">${feature}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    
+                    mapCard.addEventListener('click', () => openMapModal(map.id));
+                    mapGrid.appendChild(mapCard);
+                });
+                
+                // 渲染对比表格
+                renderComparisonTable(filteredMaps);
+                
+                // 添加滚动动画
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('fade-in');
+                        }
+                    });
+                }, observerOptions);
+                
+                document.querySelectorAll('.map-card').forEach(card => {
+                    observer.observe(card);
+                });
+            }
+            
+            // 渲染对比表格
+            function renderComparisonTable(maps) {
+                const comparisonBody = document.getElementById('comparison-body');
+                comparisonBody.innerHTML = '';
+                
+                maps.forEach(map => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td><strong>${map.name}</strong></td>
+                        <td>${map.bombSites}个</td>
+                        <td>${map.mapSize}</td>
+                        <td>${map.complexity}/10</td>
+                        <td>${map.playstyle}</td>
+                        <td>${map.releaseDate}</td>
+                    `;
+                    
+                    comparisonBody.appendChild(row);
+                });
+            }
+            
+            // 获取地图类型文本
+            function getMapTypeText(type) {
+                const typeMap = {
+                    'standard': '标准地图',
+                    'rotation': '轮换地图',
+                    'esports': '赛事地图'
+                };
+                return typeMap[type] || type;
+            }
+            
+            // 地图筛选
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    renderMaps(filter);
+                });
+            });
+            
+            // 打开地图详情模态框
+            function openMapModal(mapId) {
+                const map = mapsData.find(m => m.id === mapId);
+                if (!map) return;
+                
+                currentMap = map;
+                
+                // 设置地图基本信息
+                document.getElementById('modal-map-name').textContent = map.name;
+                document.getElementById('modal-map-desc').textContent = map.description;
+                
+                // 渲染关键位置
+                const keyLocations = document.getElementById('key-locations');
+                keyLocations.innerHTML = '';
+                
+                map.keyLocations.forEach(location => {
+                    const locationEl = document.createElement('div');
+                    locationEl.className = 'key-location';
+                    
+                    locationEl.innerHTML = `
+                        <h4>${location.name}</h4>
+                        <p>${location.description}</p >
+                    `;
+                    
+                    keyLocations.appendChild(locationEl);
+                });
+                
+                // 渲染战术要点
+                const tacticalPoints = document.getElementById('tactical-points');
+                tacticalPoints.innerHTML = '';
+                
+                const tacticalTypes = [
+                    { type: 'attack', title: '进攻要点', icon: 'fa-fist-raised' },
+                    { type: 'defense', title: '防守要点', icon: 'fa-shield-alt' },
+                    { type: 'general', title: '通用要点', icon: 'fa-lightbulb' }
+                ];
+                
+                tacticalTypes.forEach(tacticalType => {
+                    const tacticalCard = document.createElement('div');
+                    tacticalCard.className = `tactical-card ${tacticalType.type}`;
+                    
+                    let pointsHtml = '';
+                    if (map.tacticalPoints[tacticalType.type]) {
+                        pointsHtml = map.tacticalPoints[tacticalType.type].map(point => `
+                            <li>${point}</li>
+                        `).join('');
+                    }
+                    
+                    tacticalCard.innerHTML = `
+                        <h3><i class="fas ${tacticalType.icon}"></i> ${tacticalType.title}</h3>
+                        <ul>${pointsHtml}</ul>
+                    `;
+                    
+                    tacticalPoints.appendChild(tacticalCard);
+                });
+                
+                // 渲染地图数据
+                const mapStats = document.getElementById('map-stats');
+                mapStats.innerHTML = '';
+                
+                const stats = [
+                    { label: '平均回合时间', value: map.stats.avgRoundTime },
+                    { label: '进攻方胜率', value: map.stats.winRateAttack },
+                    { label: '防守方胜率', value: map.stats.winRateDefense },
+                    { label: '玩家喜爱度', value: map.stats.popularity }
+                ];
+                
+                stats.forEach(stat => {
+                    const statCard = document.createElement('div');
+                    statCard.className = 'stat-card';
+                    
+                    statCard.innerHTML = `
+                        <div class="stat-value">${stat.value}</div>
+                        <div class="stat-label">${stat.label}</div>
+                    `;
+                    
+                    mapStats.appendChild(statCard);
+                });
+                // 初始化地图
+                initMap(map.mapCoordinates);
+                
+                // 显示模态框
+                mapModal.classList.add('modal-show');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // 初始化Leaflet地图
+            function initMap(coordinates) {
+                // 清除现有地图实例
+                if (mapInstance) {
+                    mapInstance.remove();
+                }
+                
+                // 创建新地图实例
+                mapInstance = L.map('map-display').setView([50, 50], 2);
+                
+                // 添加自定义图块（使用纯色背景代替标准地图图块）
+                L.tileLayer('', {
+                    attribution: '',
+                    maxZoom: 5,
+                    minZoom: 1
+                }).addTo(mapInstance);
+                
+                // 添加地图边界
+                const bounds = [[10, 10], [90, 90]];
+                L.rectangle(bounds, {
+                    color: '#ff4655',
+                    weight: 2,
+                    fillColor: 'transparent',
+                    fillOpacity: 0
+                }).addTo(mapInstance);
+                
+                // 添加关键位置标记
+                coordinates.forEach(coord => {
+                    const marker = L.circleMarker([coord.lat, coord.lng], {
+                        radius: 8,
+                        fillColor: '#ff4655',
+                        color: '#ffffff',
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 0.8,
+                        className: 'map-marker'
+                    }).addTo(mapInstance);
+                    
+                    marker.bindPopup(`<strong>${coord.title}</strong>`);
+                });
+                
+                // 添加连接线（模拟地图路径）
+                if (coordinates.length > 1) {
+                    for (let i = 0; i < coordinates.length - 1; i++) {
+                        const latlngs = [
+                            [coordinates[i].lat, coordinates[i].lng],
+                            [coordinates[i+1].lat, coordinates[i+1].lng]
+                        ];
+                        
+                        L.polyline(latlngs, {
+                            color: 'rgba(255, 70, 85, 0.5)',
+                            weight: 2,
+                            opacity: 0.7,
+                            dashArray: '5, 5'
+                        }).addTo(mapInstance);
+                    }
+                }
+                
+                // 设置地图边界
+                mapInstance.setMaxBounds([[0, 0], [100, 100]]);
+                mapInstance.fitBounds([[20, 20], [80, 80]]);
+            }
+            
+            // 关闭地图详情模态框
+            closeModal.addEventListener('click', () => {
+                mapModal.classList.remove('modal-show');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // 点击模态框外部关闭
+            mapModal.addEventListener('click', (e) => {
+                if (e.target === mapModal) {
+                    mapModal.classList.remove('modal-show');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // 滚动时头部透明度变化
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.98)';
+                } else {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.95)';
+                }
+            });
+            
+            // 初始渲染
+            renderMaps();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英雄介绍 | 无畏契约 - 战术射击新纪元</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="css/yingxiong.css"/>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <svg width="50" height="50" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 0C22.385 0 0 22.385 0 50C0 77.615 22.385 100 50 100C77.615 100 100 77.615 100 50C100 22.385 77.615 0 50 0Z" fill="#FF4655"/>
+                        <path d="M70 35H55V20H45V35H30V45H45V65H55V45H70V35Z" fill="#0C0C15"/>
+                    </svg>
+                </div>
+                <div class="logo-text">VALORANT</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">首页</a ></li>
+                    <li class="nav-item"><a href="jieshao.html" class="nav-link">游戏介绍</a ></li>
+                    <li class="nav-item"><a href="yingxiong.html" class="nav-link active">英雄介绍</a ></li>
+                    <li class="nav-item"><a href="ditu.html" class="nav-link">地图介绍</a ></li>
+                    <li class="nav-item"><a href="jixie.html" class="nav-link">枪械介绍</a ></li>
+                    <li class="nav-item"><a href="pifu.html" class="nav-link">皮肤介绍</a ></li>
+                    <li class="nav-item"><a href="zhanshu.html" class="nav-link">战术指南</a ></li>
+                    <li class="nav-item"><a href="saishi.html" class="nav-link">赛事指南</a ></li>
+                    <li class="nav-item"><a href="gaunyu.html" class="nav-link">关于我们</a ></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题区 -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title fade-in">英雄介绍</h1>
+            <p class="page-subtitle fade-in">探索无畏契约的英雄阵容 - 每位英雄都拥有独特技能和战术定位，为战场带来无限可能</p >
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 英雄分类说明 -->
+            <section class="category-info fade-in">
+                <h2 class="category-title">英雄分类</h2>
+                <div class="category-grid">
+                    <div class="category-item duelist">
+                        <h4>决斗者</h4>
+                        <p>决斗者是团队的进攻核心，擅长主动出击和获取击杀。他们拥有强大的单挑能力和自我恢复技能，负责为团队打开突破口。</p >
+                    </div>
+                    <div class="category-item initiator">
+                        <h4>先锋</h4>
+                        <p>先锋擅长为团队创造进攻机会，通过技能获取敌方位置信息、控制战场或突破防守。他们是团队的战术发起者。</p >
+                    </div>
+                    <div class="category-item controller">
+                        <h4>控场者</h4>
+                        <p>控场者能够分割战场、控制视野和限制敌方移动。他们通过烟雾、屏障和区域控制技能为团队创造优势。</p >
+                    </div>
+                    <div class="category-item sentinel">
+                        <h4>守卫</h4>
+                        <p>守卫是团队的防御专家，擅长区域控制和防守。他们能够设置陷阱、治疗队友并阻止敌方的推进。</p >
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 英雄分类导航 -->
+            <div class="hero-category-nav fade-in">
+                <button class="category-btn active" data-category="all">全部英雄</button>
+                <button class="category-btn" data-category="duelist">决斗者</button>
+                <button class="category-btn" data-category="initiator">先锋</button>
+                <button class="category-btn" data-category="controller">控场者</button>
+                <button class="category-btn" data-category="sentinel">守卫</button>
+            </div>
+            
+            <!-- 英雄网格 -->
+            <div class="hero-grid" id="hero-grid">
+                <!-- 英雄卡片将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </main>
+
+    <!-- 英雄详情模态框 -->
+    <div class="hero-modal" id="hero-modal">
+        <div class="modal-content">
+            <div class="close-modal" id="close-modal">&times;</div>
+            <div class="modal-header">
+                <div class="modal-hero-image">
+                    < img id="modal-hero-img" src="" alt="英雄图片">
+                </div>
+                <div class="modal-hero-info">
+                    <h2 id="modal-hero-name">英雄名称</h2>
+                    <div class="modal-hero-role" id="modal-hero-role">英雄角色</div>
+                    <p class="modal-hero-desc" id="modal-hero-desc">英雄描述</p >
+                </div>
+            </div>
+            <div class="modal-body">
+                <h3 class="modal-section-title">技能介绍</h3>
+                <div class="skills-grid" id="skills-grid">
+                    <!-- 技能卡片将通过JavaScript动态生成 -->
+                </div>
+                
+                <h3 class="modal-section-title">英雄数据</h3>
+                <div class="hero-stats" id="hero-stats">
+                    <!-- 英雄数据将通过JavaScript动态生成 -->
+                </div>
+                
+                <h3 class="modal-section-title">战术建议</h3>
+                <p id="tactical-advice" style="color: #cccccc; line-height: 1.7;"></p >
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-text">VALORANT</div>
+                    <p class="footer-desc">无畏契约是由Riot Games开发的一款免费多人第一人称射击游戏。本网站为粉丝创作，非官方性质。</p >
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-qq"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-bilibili"></i></a >
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>游戏相关</h3>
+                        <ul>
+                            <li><a href="jieshao.html">游戏介绍</a ></li>
+                            <li><a href="yingxiong.html">英雄介绍</a ></li>
+                            <li><a href="ditu.html">地图介绍</a ></li>
+                            <li><a href="jixie.html">枪械介绍</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>内容指南</h3>
+                        <ul>
+                            <li><a href="pifu.html">皮肤介绍</a ></li>
+                            <li><a href="zhanshu.html">战术指南</a ></li>
+                            <li><a href="saishi.html">赛事指南</a ></li>
+                            <li><a href="gaunyu.html">关于我们</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>支持帮助</h3>
+                        <ul>
+                            <li><a href="#">常见问题</a ></li>
+                            <li><a href="#">客服中心</a ></li>
+                            <li><a href="#">社区论坛</a ></li>
+                            <li><a href="#">隐私政策</a ></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 无畏契约粉丝网站. 本网站内容仅供学习交流使用。</p >
+            </div>
+        </div>
+    </footer>
+
+    <!-- 英雄数据 -->
+    <script>
+        const heroesData = [
+            {
+                id: 1,
+                name: "杰特",
+                role: "决斗者",
+                origin: "韩国",
+                type: "duelist",
+                image: "images/微信图片_20251211224436_6305_15.jpg",
+                description: "来自韩国的杰特是一位敏捷的决斗者，她能够利用风的力量快速移动并击溃敌人。",
+                skills: [
+                    { 
+                        name: "顺风步", 
+                        type: "基础技能",
+                        description: "杰特立即向移动方向快速冲刺一段距离。",
+                        icon: "fa-wind"
+                    },
+                    { 
+                        name: "上升气流", 
+                        type: "基础技能",
+                        description: "杰et向上方发射一股气流，将自己或队友托举到空中。",
+                        icon: "fa-arrow-up"
+                    },
+                    { 
+                        name: "云爆弹", 
+                        type: "购买技能",
+                        description: "投掷一颗烟雾弹，触地后形成一片阻碍视线的云烟区域。",
+                        icon: "fa-cloud"
+                    },
+                    { 
+                        name: "暴风刃", 
+                        type: "终极技能",
+                        description: "装备一套高精度飞刃，击杀敌人后刷新所有飞刃。",
+                        icon: "fa-fan"
+                    }
+                ],
+                stats: {
+                    difficulty: 8,
+                    offense: 9,
+                    defense: 4,
+                    utility: 6
+                },
+                tacticalAdvice: "杰特擅长快速切入和侧翼包抄，利用她的高机动性创造击杀机会。在进攻时使用上升气流获取高处优势，防守时利用顺风步快速回防或撤离。"
+            },
+            {
+            	  id: 2,
+                name: "菲尼克斯",
+                role: "决斗者",
+                origin: "英国",
+                type: "duelist",
+                image: "images/微信图片_20251211224437_6306_15.jpg",
+                description: "来自英国的菲尼克斯是一位火焰操控者，他能够使用火焰技能控制战场并自我治疗。",
+                skills: [
+                    { 
+                        name: "火热手感", 
+                        type: "基础技能",
+                        description: "投掷一个火球，触地后形成一片持续造成伤害的火焰区域。",
+                        icon: "fa-fire"
+                    },
+                    { 
+                        name: "闪光曲球", 
+                        type: "购买技能",
+                        description: "投掷一颗会拐弯的闪光弹，爆炸后致盲范围内的敌人。",
+                        icon: "fa-bolt"
+                    },
+                    { 
+                        name: "火墙", 
+                        type: "购买技能",
+                        description: "创造一道火焰墙壁，阻挡视线并对穿越的敌人造成伤害。",
+                        icon: "fa-border-style"
+                    },
+                    { 
+                        name: "再来一次", 
+                        type: "终极技能",
+                        description: "放置一个标记，在标记被激活时或死亡后，在标记位置满状态复活。",
+                        icon: "fa-redo"
+                    }
+                ],
+                stats: {
+                    difficulty: 6,
+                    offense: 8,
+                    defense: 5,
+                    utility: 7
+                },
+                tacticalAdvice: "菲尼克斯是全能型决斗者，擅长近距离战斗。使用火墙分割战场，闪光曲球清点，火热手感阻止敌人推进。终极技能可以用于高风险探点或吸引火力。"
+            },
+            {
+                id: 3,
+                name: "瑟符",
+                role: "控场者",
+                origin: "摩洛哥",
+                type: "controller",
+                image: "images/微信图片_20251211224438_6307_15.jpg",
+                description: "来自摩洛哥的瑟符是一位战术大师，擅长使用科技设备控制战场和获取信息。",
+                skills: [
+                    { 
+                        name: "侦查箭", 
+                        type: "基础技能",
+                        description: "发射一支侦察箭，触地后揭示一定范围内敌人的位置。",
+                        icon: "fa-bullseye"
+                    },
+                    { 
+                        name: " Owl 无人机", 
+                        type: "购买技能",
+                        description: "部署一架可控制的无人机，可以发射标记飞镖揭示敌人位置。",
+                        icon: "fa-eye"
+                    },
+                    { 
+                        name: "震击箭", 
+                        type: "购买技能",
+                        description: "发射一支震击箭，爆炸后眩晕范围内的敌人。",
+                        icon: "fa-bolt"
+                    },
+                    { 
+                        name: "猎人狂怒", 
+                        type: "终极技能",
+                        description: "发射一道能量波，穿过所有障碍物并揭示被击中的敌人位置。",
+                        icon: "fa-search"
+                    }
+                ],
+                stats: {
+                    difficulty: 9,
+                    offense: 5,
+                    defense: 7,
+                    utility: 10
+                },
+                tacticalAdvice: "瑟符是信息控制专家，在进攻时使用无人机侦察敌情，防守时布置陷阱和侦察设备。合理使用侦查箭和猎人狂怒可以完全掌控敌人的动向。"
+            },
+            {
+                id: 4,
+                name: "贤者",
+                role: "守卫",
+                origin: "中国",
+                type: "sentinel",
+                image: "images/微信图片_20251211224439_6308_15.jpg",
+                description: "来自中国的贤者是一位治疗和防御专家，能够治疗队友并创造屏障保护团队。",
+                skills: [
+                    { 
+                        name: "治疗法球", 
+                        type: "基础技能",
+                        description: "装备一个治疗法球，可以治疗自己或队友，但需要一段时间充能。",
+                        icon: "fa-heart"
+                    },
+                    { 
+                        name: "屏障法球", 
+                        type: "购买技能",
+                        description: "投掷一个屏障法球，形成一道可穿透的透明能量墙。",
+                        icon: "fa-shield-alt"
+                    },
+                    { 
+                        name: "缓速法球", 
+                        type: "购买技能",
+                        description: "投掷一个缓速法球，触地后形成一个降低敌人移动速度的区域。",
+                        icon: "fa-tachometer-alt"
+                    },
+                    { 
+                        name: "复活", 
+                        type: "终极技能",
+                        description: "复活一名阵亡的队友，需要一段施法时间。",
+                        icon: "fa-life-ring"
+                    }
+                ],
+                stats: {
+                    difficulty: 5,
+                    offense: 3,
+                    defense: 9,
+                    utility: 8
+                },
+                tacticalAdvice: "贤者是团队的生存保障，优先治疗受伤队友，在关键位置布置屏障法球阻挡敌人视线。缓速法球可以有效阻止敌人快速推进，终极技能可以扭转战局。"
+            },
+            {
+                id: 5,
+                name: "布雷迪斯",
+                role: "先锋",
+                origin: "瑞典",
+                type: "initiator",
+                image: "images/微信图片_20251211224440_6309_15.jpg",
+                description: "来自瑞典的布雷奇是一位地震操控者，能够使用地震波击晕敌人并为团队创造进攻机会。",
+                skills: [
+                    { 
+                        name: "震荡冲击", 
+                        type: "基础技能",
+                        description: "发射一道地震波，对直线上的敌人造成伤害和减速效果。",
+                        icon: "fa-wave-square"
+                    },
+                    { 
+                        name: "闪光点", 
+                        type: "购买技能",
+                        description: "投掷一个闪光设备，可以手动引爆致盲范围内的敌人。",
+                        icon: "fa-lightbulb"
+                    },
+                    { 
+                        name: "余震", 
+                        type: "购买技能",
+                        description: "发射一道延迟爆炸的能量波，对区域内的敌人造成伤害。",
+                        icon: "fa-bomb"
+                    },
+                    { 
+                        name: "地震涌浪", 
+                        type: "终极技能",
+                        description: "向全地图释放一道地震波，击晕所有敌人并造成伤害。",
+                        icon: "fa-globe"
+                    }
+                ],
+                stats: {
+                    difficulty: 7,
+                    offense: 8,
+                    defense: 6,
+                    utility: 7
+                },
+                tacticalAdvice: "布雷奇擅长为团队创造进攻机会，使用震荡冲击和余震清点或阻止敌人推进。闪光点可以配合队友突进，终极技能在进攻或防守时都有巨大作用。"
+            },
+            {
+                id: 6,
+                name: "幽影",
+                role: "先锋",
+                origin: "未知维度",
+                type: "initiator",
+                image: "images/微信图片_20251211224428_6298_15.jpg",
+                description: "来自未知维度的幽影是一位潜行刺客，擅长隐身移动和出其不意的突袭。",
+                skills: [
+                    { 
+                        name: "暗影步", 
+                        type: "基础技能",
+                        description: "进入隐身状态，大幅提升移动速度，但攻击或使用技能会解除隐身。",
+                        icon: "fa-user-secret"
+                    },
+                    { 
+                        name: "黑暗笼罩", 
+                        type: "购买技能",
+                        description: "投掷一个黑暗法球，形成一片阻碍视线的黑暗区域。",
+                        icon: "fa-moon"
+                    },
+                    { 
+                        name: "恐惧之触", 
+                        type: "购买技能",
+                        description: "发射一道能量波，被击中的敌人视野受限并受到持续伤害。",
+                        icon: "fa-hand-sparkles"
+                    },
+                    { 
+                        name: "维度穿梭", 
+                        type: "终极技能",
+                        description: "传送到地图上任意已探索的位置，需要一段时间引导。",
+                        icon: "fa-random"
+                    }
+                ],
+                stats: {
+                    difficulty: 9,
+                    offense: 9,
+                    defense: 3,
+                    utility: 6
+                },
+                tacticalAdvice: "幽影是侧翼突袭专家，利用暗影步绕后或侦察敌情。黑暗笼罩可以阻碍敌人视线，恐惧之触限制敌人移动。终极技能可以用于快速回防或发起突袭。"
+            }
+        ];
+    </script>
+
+    <script>
+        // 初始化英雄网格
+        document.addEventListener('DOMContentLoaded', function() {
+            const heroGrid = document.getElementById('hero-grid');
+            const heroModal = document.getElementById('hero-modal');
+            const closeModal = document.getElementById('close-modal');
+            
+            // 导航高亮效果
+            const navLinks = document.querySelectorAll('.nav-link');
+            const currentPage = window.location.pathname.split('/').pop() || 'heroes.html';
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+                
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 渲染英雄卡片
+            function renderHeroes(filter = 'all') {
+                heroGrid.innerHTML = '';
+                
+                const filteredHeroes = filter === 'all' 
+                    ? heroesData 
+                    : heroesData.filter(hero => hero.type === filter);
+                
+                filteredHeroes.forEach(hero => {
+                    const heroCard = document.createElement('div');
+                    heroCard.className = 'hero-card fade-in';
+                    heroCard.dataset.id = hero.id;
+                    
+                    heroCard.innerHTML = `
+                        <div class="hero-image">
+                            <img src="${hero.image}" alt="${hero.name}">
+                            <div class="hero-type">${hero.role}</div>
+                        </div>
+                        <div class="hero-info">
+                            <div class="hero-name">
+                                <span>${hero.name}</span>
+                                <span class="hero-role">${hero.role}</span>
+                            </div>
+                            <div class="hero-origin">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${hero.origin}</span>
+                            </div>
+                            <p class="hero-desc">${hero.description}</p >
+                            <div class="hero-skills">
+                                ${hero.skills.map(skill => `
+                                    <div class="skill-icon">
+                                        <i class="fas ${skill.icon}"></i>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    
+                    heroCard.addEventListener('click', () => openHeroModal(hero.id));
+                    heroGrid.appendChild(heroCard);
+                });
+                
+                // 添加滚动动画
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('fade-in');
+                        }
+                    });
+                }, observerOptions);
+                document.querySelectorAll('.hero-card').forEach(card => {
+                    observer.observe(card);
+                });
+            }
+            
+            // 英雄分类筛选
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.dataset.category;
+                    renderHeroes(category);
+                });
+            });
+            
+            // 打开英雄详情模态框
+            function openHeroModal(heroId) {
+                const hero = heroesData.find(h => h.id === heroId);
+                if (!hero) return;
+                
+                // 设置英雄基本信息
+                document.getElementById('modal-hero-img').src = hero.image;
+                document.getElementById('modal-hero-name').textContent = hero.name;
+                document.getElementById('modal-hero-role').textContent = hero.role;
+                document.getElementById('modal-hero-desc').textContent = hero.description;
+                
+                // 渲染技能
+                const skillsGrid = document.getElementById('skills-grid');
+                skillsGrid.innerHTML = '';
+                
+                hero.skills.forEach(skill => {
+                    const skillCard = document.createElement('div');
+                    skillCard.className = 'skill-card';
+                    
+                    skillCard.innerHTML = `
+                        <div class="skill-header">
+                            <div class="skill-icon-large">
+                                <i class="fas ${skill.icon}"></i>
+                            </div>
+                            <div class="skill-name">${skill.name}</div>
+                        </div>
+                        <div class="skill-type">${skill.type}</div>
+                        <p class="skill-desc">${skill.description}</p >
+                    `;
+                    
+                    skillsGrid.appendChild(skillCard);
+                });
+                
+                // 渲染英雄数据
+                const heroStats = document.getElementById('hero-stats');
+                heroStats.innerHTML = '';
+                
+                const stats = [
+                    { label: '上手难度', value: hero.stats.difficulty, max: 10 },
+                    { label: '进攻能力', value: hero.stats.offense, max: 10 },
+                    { label: '防御能力', value: hero.stats.defense, max: 10 },
+                    { label: '战术价值', value: hero.stats.utility, max: 10 }
+                ];
+                
+                stats.forEach(stat => {
+                    const statItem = document.createElement('div');
+                    statItem.className = 'stat-item';
+                    
+                    statItem.innerHTML = `
+                        <div class="stat-value">${stat.value}</div>
+                        <div class="stat-label">${stat.label}</div>
+                    `;
+                    
+                    heroStats.appendChild(statItem);
+                });
+                
+                // 设置战术建议
+                document.getElementById('tactical-advice').textContent = hero.tacticalAdvice;
+                
+                // 显示模态框
+                heroModal.classList.add('modal-show');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // 关闭英雄详情模态框
+            closeModal.addEventListener('click', () => {
+                heroModal.classList.remove('modal-show');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // 点击模态框外部关闭
+            heroModal.addEventListener('click', (e) => {
+                if (e.target === heroModal) {
+                    heroModal.classList.remove('modal-show');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // 滚动时头部透明度变化
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.98)';
+                } else {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.95)';
+                }
+            });
+            
+            // 初始渲染
+            renderHeroes();
+        });
+    </script>
+</body>
+</html>

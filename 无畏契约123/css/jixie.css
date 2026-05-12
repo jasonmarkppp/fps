@@ -1,0 +1,880 @@
+/* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #0c0c15;
+            color: #eaeaea;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 20% 30%, rgba(28, 58, 173, 0.1) 0%, transparent 20%),
+                              radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.1) 0%, transparent 20%);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: rgba(12, 12, 21, 0.95);
+            border-bottom: 1px solid rgba(255, 70, 85, 0.3);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            filter: drop-shadow(0 0 8px rgba(255, 70, 85, 0.7));
+        }
+        
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff4655, #ff8e4d, #ff4655);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 70, 85, 0.3);
+        }
+        
+        /* 导航菜单 */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 70, 85, 0.2);
+            color: #ff4655;
+            text-shadow: 0 0 10px rgba(255, 70, 85, 0.7);
+        }
+        
+        .nav-link.active {
+            background-color: rgba(255, 70, 85, 0.3);
+            color: #ff4655;
+            box-shadow: 0 0 15px rgba(255, 70, 85, 0.4);
+        }
+        
+        /* 页面标题区 */
+        .page-header {
+            background: linear-gradient(rgba(12, 12, 21, 0.8), rgba(12, 12, 21, 0.9)), 
+                        url('https://images.unsplash.com/photo-1556817411-31d6e0cd2b0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0 50px;
+            margin-bottom: 60px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 70, 85, 0.2);
+        }
+        
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff4655, #ff8e4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 70, 85, 0.5);
+        }
+        
+        .page-subtitle {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #cccccc;
+        }
+        
+        /* 主要内容区域 */
+        .main-content {
+            padding: 20px 0 60px;
+        }
+        
+        /* 武器筛选导航 */
+        .weapon-filter-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .filter-btn {
+            padding: 12px 25px;
+            background: rgba(30, 30, 40, 0.7);
+            border: 1px solid rgba(255, 70, 85, 0.2);
+            border-radius: 30px;
+            color: #cccccc;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            background: rgba(255, 70, 85, 0.2);
+            color: #ff8e4d;
+            transform: translateY(-2px);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(90deg, #ff4655, #ff8e4d);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(255, 70, 85, 0.4);
+        }
+        
+        /* 武器分类介绍 */
+        .weapon-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .category-card {
+            background: rgba(20, 20, 30, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid rgba(255, 70, 85, 0.2);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 70, 85, 0.5);
+            box-shadow: 0 15px 30px rgba(255, 70, 85, 0.2);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: #ff4655;
+            margin-bottom: 20px;
+        }
+        
+        .category-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        .category-desc {
+            color: #aaaaaa;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .weapon-count {
+            display: inline-block;
+            background: rgba(255, 70, 85, 0.2);
+            color: #ff8e4d;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* 武器网格布局 */
+        .weapon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .weapon-card {
+            background: rgba(20, 20, 30, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 70, 85, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .weapon-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 70, 85, 0.5);
+            box-shadow: 0 15px 30px rgba(255, 70, 85, 0.2);
+        }
+        
+        .weapon-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: #1a1a2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .weapon-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        
+        .weapon-card:hover .weapon-image img {
+            transform: scale(1.1);
+        }
+        
+        .weapon-type {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(12, 12, 21, 0.8);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ff8e4d;
+            border: 1px solid rgba(255, 70, 85, 0.3);
+        }
+        
+        .weapon-info {
+            padding: 25px;
+        }
+        
+        .weapon-name {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .weapon-price {
+            font-size: 1.2rem;
+            color: #ff8e4d;
+            background: rgba(255, 70, 85, 0.1);
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+        
+        .weapon-desc {
+            color: #cccccc;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .weapon-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #aaaaaa;
+            text-transform: uppercase;
+        }
+        
+        .weapon-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .feature-tag {
+            background: rgba(255, 70, 85, 0.1);
+            color: #ff8e4d;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        /* 武器详情模态框 */
+        .weapon-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: rgba(20, 20, 30, 0.95);
+            width: 100%;
+            max-width: 1100px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 70, 85, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 70, 85, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            background: #ff4655;
+            transform: rotate(90deg);
+        }
+        
+        .modal-header {
+            padding: 40px 40px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        
+        .modal-header p {
+            font-size: 1.1rem;
+            color: #cccccc;
+            max-width: 800px;
+        }
+        
+        .modal-body {
+            padding: 30px 40px 40px;
+        }
+        
+        /* 武器详情布局 */
+        .weapon-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .weapon-detail-image {
+            background: rgba(30, 30, 40, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 350px;
+            border: 1px solid rgba(255, 70, 85, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+           .weapon-detail-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .weapon-detail-info {
+            padding: 20px;
+            background: rgba(30, 30, 40, 0.7);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 70, 85, 0.2);
+        }
+        
+        .detail-section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 70, 85, 0.3);
+        }
+        
+        .detail-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .detail-stat {
+            background: rgba(40, 40, 50, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .detail-stat h4 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+        
+        .detail-stat p {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff4655, #ff8e4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .weapon-attributes {
+            margin-bottom: 25px;
+        }
+        
+        .attribute-list {
+            list-style: none;
+        }
+        
+        .attribute-list li {
+            margin-bottom: 10px;
+            color: #aaaaaa;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .attribute-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #ff8e4d;
+            font-size: 1.2rem;
+        }
+        
+        /* 伤害数据 */
+        .damage-data {
+            background: rgba(30, 30, 40, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .damage-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .damage-table th {
+            background: rgba(255, 70, 85, 0.2);
+            color: #ffffff;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .damage-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cccccc;
+        }
+        
+        .damage-table tr:hover {
+            background: rgba(255, 70, 85, 0.05);
+        }
+        
+        /* 使用建议 */
+        .usage-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .tip-card {
+            background: rgba(30, 30, 40, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tip-card.attack {
+            border-top: 4px solid #ff4655;
+        }
+        
+        .tip-card.economy {
+            border-top: 4px solid #4d7cff;
+        }
+        
+        .tip-card.situation {
+            border-top: 4px solid #2ecc71;
+        }
+        
+        .tip-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tip-card ul {
+            list-style: none;
+        }
+        
+        .tip-card li {
+            margin-bottom: 10px;
+            color: #aaaaaa;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .tip-card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #ff8e4d;
+            font-size: 1.2rem;
+        }
+        
+        /* 武器比较部分 */
+        .weapon-comparison {
+            background: rgba(20, 20, 30, 0.7);
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 70, 85, 0.2);
+        }
+        
+        .comparison-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #ffffff;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .comparison-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff4655, #ff8e4d);
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .comparison-item {
+            background: rgba(30, 30, 40, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .comparison-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 70, 85, 0.3);
+        }
+        
+        .comparison-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        .comparison-item p {
+            color: #aaaaaa;
+            line-height: 1.6;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: rgba(10, 10, 18, 0.95);
+            border-top: 1px solid rgba(255, 70, 85, 0.3);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 300px;
+        }
+        
+        .footer-logo-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff4655, #ff8e4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .footer-desc {
+            color: #aaaaaa;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .footer-column {
+            min-width: 150px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff4655, #ff8e4d);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #aaaaaa;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: #ff4655;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: #ff4655;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777777;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1100px) {
+            .nav-menu {
+                gap: 15px;
+            }
+            
+            .page-title {
+                font-size: 2.8rem;
+            }
+            
+            .weapon-detail-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .weapon-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .modal-body {
+                padding: 20px 25px 30px;
+            }
+            
+            .modal-header {
+                padding: 30px 25px 20px;
+            }
+            
+            .detail-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .usage-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 60px 0 40px;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .weapon-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .weapon-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .weapon-comparison {
+                padding: 25px 20px;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .modal-show {
+            display: flex;
+            animation: modalFadeIn 0.3s ease forwards;
+        }

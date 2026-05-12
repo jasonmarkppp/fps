@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>战术指南 | 无畏契约 - 战术射击新纪元</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="css/zhanshu.css"/>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <svg width="50" height="50" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 0C22.385 0 0 22.385 0 50C0 77.615 22.385 100 50 100C77.615 100 100 77.615 100 50C100 22.385 77.615 0 50 0Z" fill="#FF4655"/>
+                        <path d="M70 35H55V20H45V35H30V45H45V65H55V45H70V35Z" fill="#0C0C15"/>
+                    </svg>
+                </div>
+                <div class="logo-text">VALORANT</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">首页</a ></li>
+                    <li class="nav-item"><a href="jieshao.html" class="nav-link">游戏介绍</a ></li>
+                    <li class="nav-item"><a href="yingxiong.html" class="nav-link">英雄介绍</a ></li>
+                    <li class="nav-item"><a href="ditu.html" class="nav-link">地图介绍</a ></li>
+                    <li class="nav-item"><a href="jixie.html" class="nav-link">枪械介绍</a ></li>
+                    <li class="nav-item"><a href="pifu.html" class="nav-link">皮肤介绍</a ></li>
+                    <li class="nav-item"><a href="zhanshu.html" class="nav-link active">战术指南</a ></li>
+                    <li class="nav-item"><a href="saishi.html" class="nav-link">赛事指南</a ></li>
+                    <li class="nav-item"><a href="gaunyu.html" class="nav-link">关于我们</a ></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- 页面标题区 -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title fade-in">战术指南</h1>
+            <p class="page-subtitle fade-in">掌握核心战术策略，提升团队配合与个人技巧，在无畏契约的战场上取得优势</p >
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 战术分类导航 -->
+            <div class="tactics-nav fade-in">
+                <button class="tactic-btn active" data-category="all">全部战术</button>
+                <button class="tactic-btn" data-category="attack">进攻战术</button>
+                <button class="tactic-btn" data-category="defense">防守战术</button>
+                <button class="tactic-btn" data-category="economy">经济管理</button>
+                <button class="tactic-btn" data-category="teamwork">团队配合</button>
+            </div>
+            
+            <!-- 战术网格 -->
+            <div class="tactics-grid">
+                <!-- 快攻战术 -->
+                <div class="tactic-card fade-in" data-category="attack">
+                    <div class="tactic-image">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="快攻战术">
+                    </div>
+                    <div class="tactic-info">
+                        <h3 class="tactic-title"><i class="fas fa-bolt tactic-icon"></i> 快速突击</h3>
+                        <p class="tactic-desc">在防守方立足未稳时迅速攻击一个炸弹点，利用速度和出其不意取得优势。需要团队高度协调和技能配合。</p >
+                        <div class="tactic-tips">
+                            <h4>核心要点：</h4>
+                            <ul>
+                                <li>选择明确的进攻路线</li>
+                                <li>使用烟雾和闪光弹掩护推进</li>
+                                <li>快速占领关键位置</li>
+                                <li>避免在开阔区域停留</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 默认防守 -->
+                <div class="tactic-card fade-in" data-category="defense">
+                    <div class="tactic-image">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="默认防守">
+                    </div>
+                    <div class="tactic-info">
+                        <h3 class="tactic-title"><i class="fas fa-shield-alt tactic-icon"></i> 默认防守</h3>
+                        <p class="tactic-desc">在回合初期保持保守站位，收集信息后再决定防守策略。防止被快速突破，同时为反击创造条件。</p >
+                        <div class="tactic-tips">
+                            <h4>核心要点：</h4>
+                            <ul>
+                                <li>控制关键信息点</li>
+                                <li>避免过早暴露位置</li>
+                                <li>保持与队友的沟通</li>
+                                <li>准备快速回防或包抄</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 经济管理 -->
+                <div class="tactic-card fade-in" data-category="economy">
+                    <div class="tactic-image">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="经济管理">
+                    </div>
+                    <div class="tactic-info">
+                        <h3 class="tactic-title"><i class="fas fa-coins tactic-icon"></i> 经济管理</h3>
+                        <p class="tactic-desc">合理分配游戏内资源，确保团队在关键回合有足够的武器和技能。经济优势可以转化为战术优势。</p >
+                        <div class="tactic-tips">
+                            <h4>核心要点：</h4>
+                            <ul>
+                                <li>根据胜负情况调整购买策略</li>
+                                <li>团队经济共享与协调</li>
+                                <li>经济局最大化偷取机会</li>
+                                <li>长枪局保证关键道具</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 交叉火力 -->
+                <div class="tactic-card fade-in" data-category="teamwork">
+                    <div class="tactic-image">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="交叉火力">
+                    </div>
+                    <div class="tactic-info">
+                        <h3 class="tactic-title"><i class="fas fa-crosshairs tactic-icon"></i> 交叉火力</h3>
+                        <p class="tactic-desc">团队成员从不同角度同时攻击敌人，使敌人难以同时应对多个方向的威胁。这是最有效的团队配合战术之一。</p >
+                        <div class="tactic-tips">
+                            <h4>核心要点：</h4>
+                            <ul>
+                                <li>明确分工和攻击时机</li>
+                                <li>利用烟雾和闪光弹创造机会</li>
+                                <li>保持沟通，同步攻击</li>
+                                <li>避免队友间互相阻挡视线</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 假打战术 -->
+                <div class="tactic-card fade-in" data-category="attack">
+                    <div class="tactic-image">
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="假打战术">
+                    </div>
+                    <div class="tactic-info">
+                        <h3 class="tactic-title"><i class="fas fa-theater-masks tactic-icon"></i> 假打转点</h3>
+                          <p class="tactic-desc">在一个炸弹点制造进攻假象，吸引防守方注意力，然后快速转移到另一个炸弹点。需要精确的时机把握。</p >
+                        <div class="tactic-tips">
+                            <h4>核心要点：</h4>
+                            <ul>
+                                <li>制造足够的噪音和技能效果</li>
+                                <li>保留快速转移的能力</li>
+                                <li>观察敌方回防情况</li>
+                                <li>抓住转点的最佳时机</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 拖延战术 -->
+                <div class="tactic-card fade-in" data-category="defense">
+                    <div class="tactic-image">
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="拖延战术">
+                    </div>
+                    <div class="tactic-info">
+                        <h3 class="tactic-title"><i class="fas fa-hourglass-half tactic-icon"></i> 拖延战术</h3>
+                        <p class="tactic-desc">在防守时故意拖延时间，消耗进攻方的技能和耐心，等待队友回防或迫使进攻方在时间压力下犯错。</p >
+                        <div class="tactic-tips">
+                            <h4>核心要点：</h4>
+                            <ul>
+                                <li>利用可防守的位置</li>
+                                <li>交替暴露位置制造威胁</li>
+                                <li>使用减速和控制技能</li>
+                                <li>保持生存，避免不必要的交火</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 枪械选择指南 -->
+            <section class="weapon-guide fade-in">
+                <h2 class="guide-title">枪械选择指南</h2>
+                <div class="weapon-types">
+                    <div class="weapon-type pistol">
+                        <h3>手枪</h3>
+                        <ul>
+                            <li><strong>经典手枪</strong> - 经济局首选，近距离爆头伤害高</li>
+                            <li><strong>鬼魂</strong> - 移动射击精准，适合快速突进</li>
+                            <li><strong>狂怒</strong> - 近距离爆发高，适合冲锋战术</li>
+                            <li><strong>神射</strong> - 中距离精准，适合保守打法</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="weapon-type rifle">
+                        <h3>步枪</h3>
+                        <ul>
+                            <li><strong>幻影</strong> - 消音器，近距离伤害高，适合进攻</li>
+                            <li><strong>暴徒</strong> - 远距离伤害高，穿墙能力强</li>
+                            <li><strong>斗牛犬</strong> - 经济型步枪，适合半买局</li>
+                            <li><strong>战神</strong> - 高射速，适合近距离压制</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="weapon-type sniper">
+                        <h3>狙击枪</h3>
+                        <ul>
+                            <li><strong>执法者</strong> - 经济型狙击枪，移动速度快</li>
+                            <li><strong>Operator</strong> - 一击必杀，但价格昂贵</li>
+                            <li><strong>守护</strong> - 半自动狙击枪，适合中距离</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 地图战术示例 -->
+            <section class="map-tactics-example fade-in">
+                <h2 class="guide-title">地图战术示例：绑定地图A点进攻</h2>
+                <div class="example-content">
+                    <div class="example-text">
+                        <h3>五人协同进攻战术</h3>
+                        <p>在绑定地图进攻A点时，典型的五人协同战术包括：1名队员控制浴室入口，2名队员从A长推进，1名队员在连接处提供支援，1名队员在中路牵制。</p >
+                        <p>关键步骤：首先使用烟雾封锁A点防守视线，闪光弹清空浴室，同时中路队员制造压力防止快速回防。当A长队员接近时，同步推进，利用交叉火力清除防守队员。</p >
+                        <p>成功占领A点后，立即布置防守位置，防止敌方从浴室或中路回防。安装炸弹后，分散站位，覆盖所有可能的回防路线。</p >
+                    </div>
+                    <div class="example-image">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="绑定地图战术示意图">
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 团队配合指南 -->
+            <section class="teamwork-guide fade-in">
+                <h2 class="guide-title">团队配合要点</h2>
+                <div class="teamwork-grid">
+                    <div class="teamwork-card">
+                        <div class="teamwork-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>有效沟通</h3>
+                        <p>清晰简洁地传达敌人位置、剩余血量、技能使用情况和战术意图。避免无关对话干扰重要信息。</p >
+                    </div>
+                    
+                    <div class="teamwork-card">
+                        <div class="teamwork-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>角色分工</h3>
+                        <p>根据英雄特性分配任务：先锋负责信息收集，控场者分割战场，决斗者创造击杀，守卫提供支援。</p >
+                    </div>
+                    
+                    <div class="teamwork-card">
+                        <div class="teamwork-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>技能协同</h3>
+                        <p>将不同英雄的技能组合使用：闪光弹配合突进，烟雾掩护安装炸弹，控制技能阻止回防。</p >
+                    </div>
+                    
+                    <div class="teamwork-card">
+                        <div class="teamwork-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>经济协调</h3>
+                        <p>团队统一经济决策，同步购买武器和技能，确保每个回合都有合理的装备配置。</p >
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-text">VALORANT</div>
+                    <p class="footer-desc">无畏契约是由Riot Games开发的一款免费多人第一人称射击游戏。本网站为粉丝创作，非官方性质。</p >
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-qq"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-bilibili"></i></a >
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>游戏相关</h3>
+                        <ul>
+                            <li><a href="jieshao.html">游戏介绍</a ></li>
+                            <li><a href="yingxiong.html">英雄介绍</a ></li>
+                            <li><a href="ditu.html">地图介绍</a ></li>
+                            <li><a href="jixie.html">枪械介绍</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>内容指南</h3>
+                        <ul>
+                            <li><a href="pifu.html">皮肤介绍</a ></li>
+                            <li><a href="zhanshu.html">战术指南</a ></li>
+                            <li><a href="saishi.html">赛事指南</a ></li>
+                            <li><a href="gaunyu.html">关于我们</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>支持帮助</h3>
+                        <ul>
+                            <li><a href="#">常见问题</a ></li>
+                            <li><a href="#">客服中心</a ></li>
+                            <li><a href="#">社区论坛</a ></li>
+                            <li><a href="#">隐私政策</a ></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 无畏契约粉丝网站. 本网站内容仅供学习交流使用。</p >
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航高亮效果
+            const navLinks = document.querySelectorAll('.nav-link');
+            const currentPage = window.location.pathname.split('/').pop() || 'tactics.html';
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+                
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 战术分类筛选
+            const tacticBtns = document.querySelectorAll('.tactic-btn');
+            const tacticCards = document.querySelectorAll('.tactic-card');
+            
+            tacticBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 更新按钮状态
+                    tacticBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.dataset.category;
+                    
+                    // 筛选卡片
+                    tacticCards.forEach(card => {
+                        if (category === 'all' || card.dataset.category === category) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // 滚动时头部透明度变化
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.98)';
+                } else {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.95)';
+                }
+            });
+            
+            // 卡片悬停效果增强
+            tacticCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

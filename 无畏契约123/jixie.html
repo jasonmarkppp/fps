@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>枪械介绍 | 无畏契约 - 战术射击新纪元</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="css/jixie.css"/>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <svg width="50" height="50" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 0C22.385 0 0 22.385 0 50C0 77.615 22.385 100 50 100C77.615 100 100 77.615 100 50C100 22.385 77.615 0 50 0Z" fill="#FF4655"/>
+                        <path d="M70 35H55V20H45V35H30V45H45V65H55V45H70V35Z" fill="#0C0C15"/>
+                    </svg>
+                </div>
+                <div class="logo-text">VALORANT</div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">首页</a ></li>
+                    <li class="nav-item"><a href="jieshao.html" class="nav-link">游戏介绍</a ></li>
+                    <li class="nav-item"><a href="yingxiong.html" class="nav-link">英雄介绍</a ></li>
+                    <li class="nav-item"><a href="ditu.html" class="nav-link">地图介绍</a ></li>
+                    <li class="nav-item"><a href="jixie.html" class="nav-link active">枪械介绍</a ></li>
+                    <li class="nav-item"><a href="pifu.html" class="nav-link">皮肤介绍</a ></li>
+                    <li class="nav-item"><a href="zhanshu.html" class="nav-link">战术指南</a ></li>
+                    <li class="nav-item"><a href="saishi.html" class="nav-link">赛事指南</a ></li>
+                    <li class="nav-item"><a href="gaunyu.html" class="nav-link">关于我们</a ></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题区 -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title fade-in">枪械介绍</h1>
+            <p class="page-subtitle fade-in">探索无畏契约的武器库 - 每种武器都有独特的性能、用途和经济价值，选择合适的武器是胜利的关键</p >
+        </div>
+    </section>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 武器分类介绍 -->
+            <section class="weapon-categories fade-in">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-pistol"></i>
+                    </div>
+                    <h3 class="category-title">手枪</h3>
+                    <p class="category-desc">经济局和开局的首选武器，价格便宜但威力不俗。适合近距离战斗和快速移动射击。</p >
+                    <span class="weapon-count">4种武器</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gun"></i>
+                    </div>
+                    <h3 class="category-title">冲锋枪</h3>
+                    <p class="category-desc">高射速、低后坐力的近战武器，适合快速突进和近距离压制，在中远距离效果较差。</p >
+                    <span class="weapon-count">2种武器</span>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3 class="category-title">步枪</h3>
+                    <p class="category-desc">游戏中的主力武器，平衡了威力、精度和射速，适合大多数战斗距离和战术情况。</p >
+                    <span class="weapon-count">4种武器</span>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="category-title">狙击枪</h3>
+                    <p class="category-desc">高威力、高精度的远距离武器，一击必杀的能力可以改变战局，但移动缓慢且价格昂贵。</p >
+                    <span class="weapon-count">2种武器</span>
+                </div>
+            </section>
+            
+            <!-- 武器筛选导航 -->
+            <div class="weapon-filter-nav fade-in">
+                <button class="filter-btn active" data-filter="all">全部武器</button>
+                <button class="filter-btn" data-filter="pistol">手枪</button>
+                <button class="filter-btn" data-filter="smg">冲锋枪</button>
+                <button class="filter-btn" data-filter="rifle">步枪</button>
+                <button class="filter-btn" data-filter="sniper">狙击枪</button>
+                <button class="filter-btn" data-filter="heavy">重型武器</button>
+            </div>
+            
+            <!-- 武器网格 -->
+            <div class="weapon-grid" id="weapon-grid">
+                <!-- 手枪类 -->
+                <div class="weapon-card fade-in" data-type="pistol" data-id="1">
+                    <div class="weapon-image">
+                        <img src="images/微信图片_20251211224446_6315_15.jpg" alt="经典手枪">
+                        <div class="weapon-type">手枪</div>
+                    </div>
+                    <div class="weapon-info">
+                        <div class="weapon-name">
+                            <span>经典手枪</span>
+                            <span class="weapon-price">免费</span>
+                        </div>
+                        <p class="weapon-desc">默认武器，半自动手枪。近距离爆头威力巨大，但远距离伤害衰减严重。经济局和手枪局的可靠选择。</p >
+                        <div class="weapon-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">78</div>
+                                <div class="stat-label">伤害</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">6.75</div>
+                                <div class="stat-label">射速</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">20</div>
+                                <div class="stat-label">弹匣</div>
+                            </div>
+                        </div>
+                        <div class="weapon-features">
+                            <span class="feature-tag">免费</span>
+                            <span class="feature-tag">半自动</span>
+                            <span class="feature-tag">高爆头伤害</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="weapon-card fade-in" data-type="pistol" data-id="2">
+                    <div class="weapon-image">
+                        <img src="images/微信图片_20251211224446_6316_15.jpg" alt="鬼魅">
+                        <div class="weapon-type">手枪</div>
+                    </div>
+                    <div class="weapon-info">
+                        <div class="weapon-name">
+                            <span>鬼魅</span>
+                            <span class="weapon-price">500</span>
+                        </div>
+                        <p class="weapon-desc">消音半自动手枪，精准度高且后坐力小。消音器降低了开火音量，适合隐蔽射击和远程点射。</p >
+                        <div class="weapon-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">78</div>
+                                <div class="stat-label">伤害</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">6.75</div>
+                                <div class="stat-label">射速</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">弹匣</div>
+                            </div>
+                        </div>
+                        <div class="weapon-features">
+                            <span class="feature-tag">消音器</span>
+                            <span class="feature-tag">高精度</span>
+                            <span class="feature-tag">隐蔽性高</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 冲锋枪类 -->
+                <div class="weapon-card fade-in" data-type="smg" data-id="3">
+                    <div class="weapon-image">
+                        <img src="images/微信图片_20251211224447_6317_15.jpg" alt="暴徒">
+                        <div class="weapon-type">冲锋枪</div>
+                    </div>
+                    <div class="weapon-info">
+                        <div class="weapon-name">
+                            <span>暴徒</span>
+                            <span class="weapon-price">1600</span>
+                        </div>
+                        <p class="weapon-desc">高射速冲锋枪，近距离威力巨大但后坐力较高。适合快速突进和近距离压制，经济局的强力选择。</p >
+                        <div class="weapon-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">26</div>
+                                <div class="stat-label">伤害</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">13.33</div>
+                                <div class="stat-label">射速</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">30</div>
+                                <div class="stat-label">弹匣</div>
+                            </div>
+                        </div>
+                        <div class="weapon-features">
+                            <span class="feature-tag">高射速</span>
+                            <span class="feature-tag">近距离强</span>
+                            <span class="feature-tag">经济选择</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步枪类 -->
+                <div class="weapon-card fade-in" data-type="rifle" data-id="4">
+                    <div class="weapon-image">
+                        <img src="images/微信图片_20251211224448_6318_15.jpg" alt="幻影">
+                        <div class="weapon-type">步枪</div>
+                    </div>
+                    <div class="weapon-info">
+                        <div class="weapon-name">
+                            <span>幻影</span>
+                            <span class="weapon-price">2900</span>
+                        </div>
+                        <p class="weapon-desc">全自动步枪，消音且精准。适合中远距离战斗，弹道稳定易于控制，是防守方的常用武器。</p >
+                        <div class="weapon-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">39</div>
+                                <div class="stat-label">伤害</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">11</div>
+                                <div class="stat-label">射速</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">30/90</div>
+                                <div class="stat-label">弹匣/备弹</div>
+                            </div>
+                        </div>
+                        <div class="weapon-features">
+                            <span class="feature-tag">消音器</span>
+                            <span class="feature-tag">高精度</span>
+                            <span class="feature-tag">弹道稳定</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="weapon-card fade-in" data-type="rifle" data-id="5">
+                    <div class="weapon-image">
+                        <img src="images/微信图片_20251211224449_6319_15.jpg" alt="狂怒">
+                        <div class="weapon-type">步枪</div>
+                    </div>
+                    <div class="weapon-info">
+                        <div class="weapon-name">
+                            <span>狂怒</span>
+                            <span class="weapon-price">2900</span>
+                        </div>
+                        <p class="weapon-desc">全自动步枪，威力大但后坐力高。适合中距离战斗，爆头伤害高，是进攻方的常用武器。</p >
+                        <div class="weapon-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">115</div>
+                                <div class="stat-label">爆头伤害</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">9.75</div>
+                                <div class="stat-label">射速</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">25/75</div>
+                                <div class="stat-label">弹匣/备弹</div>
+                            </div>
+                        </div>
+                        <div class="weapon-features">
+                            <span class="feature-tag">高威力</span>
+                            <span class="feature-tag">爆头致命</span>
+                            <span class="feature-tag">进攻利器</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 狙击枪类 -->
+                <div class="weapon-card fade-in" data-type="sniper" data-id="6">
+                    <div class="weapon-image">
+                        <img src="images/微信图片_20251211224450_6320_15.jpg" alt="战神">
+                        <div class="weapon-type">狙击枪</div>
+                    </div>
+                    <div class="weapon-info">
+                        <div class="weapon-name">
+                            <span>战神</span>
+                            <span class="weapon-price">4700</span>
+                        </div>
+                        <p class="weapon-desc">栓动狙击步枪，一击必杀任何距离的敌人。开镜后移动速度极慢，但威力足以改变战局。</p >
+                        <div class="weapon-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">255</div>
+                                <div class="stat-label">身体伤害</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">0.6</div>
+                                <div class="stat-label">射速</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">5/10</div>
+                                <div class="stat-label">弹匣/备弹</div>
+                            </div>
+                        </div>
+                        <div class="weapon-features">
+                            <span class="feature-tag">一击必杀</span>
+                            <span class="feature-tag">高倍镜</span>
+                            <span class="feature-tag">昂贵</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <!-- 武器比较部分 -->
+            <section class="weapon-comparison fade-in">
+                <h2 class="comparison-title">武器选择策略</h2>
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h3>经济局武器选择</h3>
+                        <p>经济局应选择性价比高的武器，如暴徒冲锋枪或鬼魅手枪。避免购买护甲以节省经济，为下一局全装备做准备。</p >
+                    </div>
+                    <div class="comparison-item">
+                        <h3>全装备局武器搭配</h3>
+                        <p>全装备局应根据队伍战术选择武器。进攻方偏好狂怒步枪的爆发力，防守方则倾向幻影步枪的精度和消音优势。</p >
+                    </div>
+                    <div class="comparison-item">
+                        <h3>狙击手的作用</h3>
+                        <p>狙击手应控制地图关键通道，为团队提供信息和安全空间。战神狙击枪虽然昂贵，但可以创造以少打多的机会。</p >
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 武器详情模态框 -->
+    <div class="weapon-modal" id="weapon-modal">
+        <div class="modal-content">
+            <div class="close-modal" id="close-modal">&times;</div>
+            <div class="modal-header">
+                <h2 id="modal-weapon-name">武器名称</h2>
+                <p id="modal-weapon-desc">武器描述</p >
+            </div>
+            <div class="modal-body">
+                <!-- 武器详情布局 -->
+                <div class="weapon-detail-container">
+                    <div class="weapon-detail-image">
+                        < img id="modal-weapon-img" src="" alt="武器图片">
+                    </div>
+                    <div class="weapon-detail-info">
+                        <h3 class="detail-section-title">武器数据</h3>
+                        <div class="detail-stats" id="detail-stats">
+                            <!-- 武器数据将通过JavaScript动态生成 -->
+                        </div>
+                        
+                        <h3 class="detail-section-title">武器特性</h3>
+                        <div class="weapon-attributes">
+                            <ul class="attribute-list" id="attribute-list">
+                                <!-- 武器特性将通过JavaScript动态生成 -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 伤害数据 -->
+                <div class="damage-data">
+                    <h3 class="detail-section-title">伤害数据</h3>
+                    <table class="damage-table" id="damage-table">
+                        <!-- 伤害数据将通过JavaScript动态生成 -->
+                    </table>
+                </div>
+                
+                <!-- 使用建议 -->
+                <h3 class="detail-section-title">使用建议</h3>
+                <div class="usage-tips" id="usage-tips">
+                    <!-- 使用建议将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-text">VALORANT</div>
+                    <p class="footer-desc">无畏契约是由Riot Games开发的一款免费多人第一人称射击游戏。本网站为粉丝创作，非官方性质。</p >
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-qq"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a >
+                        <a href="#" class="social-link"><i class="fab fa-bilibili"></i></a >
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>游戏相关</h3>
+                        <ul>
+                            <li><a href="jieshao.html">游戏介绍</a ></li>
+                            <li><a href="yingxiong.html">英雄介绍</a ></li>
+                            <li><a href="ditu.html">地图介绍</a ></li>
+                            <li><a href="jixie.html">枪械介绍</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>内容指南</h3>
+                        <ul>
+                            <li><a href="pifu.html">皮肤介绍</a ></li>
+                            <li><a href="zhanshu.html">战术指南</a ></li>
+                            <li><a href="saishi.html">赛事指南</a ></li>
+                            <li><a href="gaunyu.html">关于我们</a ></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>支持帮助</h3>
+                        <ul>
+                            <li><a href="#">常见问题</a ></li>
+                            <li><a href="#">客服中心</a ></li>
+                            <li><a href="#">社区论坛</a ></li>
+                            <li><a href="#">隐私政策</a ></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 无畏契约粉丝网站. 本网站内容仅供学习交流使用。</p >
+            </div>
+        </div>
+    </footer>
+
+    <!-- 武器数据 -->
+    <script>
+        const weaponsData = {
+            1: {
+                name: "经典手枪",
+                description: "默认武器，半自动手枪。近距离爆头威力巨大，但远距离伤害衰减严重。经济局和手枪局的可靠选择。",
+                image: "https://images.unsplash.com/photo-1595263182069-5e6d6c2b1c02?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                price: "免费",
+                type: "手枪",
+                stats: [
+                    { label: "伤害", value: "78" },
+                    { label: "射速", value: "6.75发/秒" },
+                    { label: "弹匣容量", value: "20发" },
+                    { label: "备弹", value: "无限" },
+                    { label: "护甲穿透", value: "中等" },
+                    { label: "移动速度", value: "5.73米/秒" }
+                ],
+                attributes: [
+                    "默认武器，无需购买",
+                    "近距离爆头可造成156点伤害",
+                    "远距离伤害衰减严重",
+                    "移动射击精度较高",
+                    "换弹速度较快"
+                ],
+                damage: [
+                    { range: "0-30米", head: "156", body: "78", legs: "66" },
+                    { range: "30-50米", head: "124", body: "62", legs: "52" }
+                ],
+                tips: {
+                    attack: [
+                        "手枪局的主要武器",
+                        "适合快速移动射击",
+                        "尽量瞄准头部以获得最大伤害",
+                        "利用掩体进行游击战术"
+                    ],
+                    economy: [
+                        "经济局的最佳选择",
+                        "节省经济为下一局购买全装备",
+                        "配合技能使用效果更佳",
+                        "避免与全装备敌人正面对抗"
+                    ],
+                    situation: [
+                        "适合近距离遭遇战",
+                        "不擅长远距离对枪",
+                        "移动中射击精度较高",
+                        "换弹速度快，适合持续作战"
+                    ]
+                }
+            },
+            2: {
+                name: "鬼魅",
+                description: "消音半自动手枪，精准度高且后坐力小。消音器降低了开火音量，适合隐蔽射击和远程点射。",
+                image: "https://images.unsplash.com/photo-1593361338403-37e8307f5e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                price: "500",
+                type: "手枪",
+                stats: [
+                    { label: "伤害", value: "78" },
+                    { label: "射速", value: "6.75发/秒" },
+                    { label: "弹匣容量", value: "15发" },
+                    { label: "备弹", value: "45发" },
+                    { label: "护甲穿透", value: "中等" },
+                    { label: "移动速度", value: "5.73米/秒" }
+                ],
+                attributes: [
+                    "消音器降低开火音量",
+                    "精准度高于经典手枪",
+                    "后坐力较小，易于控制",
+                    "适合中距离点射",
+                    "隐蔽性高，不易被察觉"
+                ],
+                damage: [
+                    { range: "0-30米", head: "156", body: "78", legs: "66" },
+                    { range: "30-50米", head: "124", body: "62", legs: "52" }
+                ],
+                tips: {
+                    attack: [
+                        "适合中距离精确射击",
+                        "消音特性适合隐蔽攻击",
+                        "点射头部效果最佳",
+                        "配合闪光弹使用效果更佳"
+                    ],
+                    economy: [
+                        "经济局的强力选择",
+                        "性价比极高的副武器",
+                        "适合搭配狙击手作为副武器",
+                        "节省经济的同时保持战斗力"
+                    ],
+                    situation: [
+                        "适合地图控制阶段",
+                        "消音特性适合偷袭",
+                        "不擅长近距离快速交火",
+                        "需要精确瞄准才能发挥威力"
+                    ]
+                }
+            },
+            3: {
+                name: "暴徒",
+                description: "高射速冲锋枪，近距离威力巨大但后坐力较高。适合快速突进和近距离压制，经济局的强力选择。",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                price: "1600",
+                type: "冲锋枪",
+                stats: [
+                    { label: "伤害", value: "26" },
+                    { label: "射速", value: "13.33发/秒" },
+                    { label: "弹匣容量", value: "30发" },
+                    { label: "备弹", value: "90发" },
+                    { label: "护甲穿透", value: "低" },
+                    { label: "移动速度", value: "5.73米/秒" }
+                ],
+                attributes: [
+                    "全游戏最高射速",
+                    "近距离伤害极高",
+                    "移动射击精度较高",
+                    "适合快速突进",
+                    "经济局的最佳主武器选择"
+                ],
+                damage: [
+                    { range: "0-20米", head: "78", body: "26", legs: "22" },
+                    { range: "20-50米", head: "62", body: "21", legs: "18" }
+                ],
+                tips: {
+                    attack: [
+                        "适合近距离快速突进",
+                        "利用高射速压制敌人",
+                        "瞄准身体区域而非头部",
+                        "配合烟雾弹快速接近敌人"
+                    ],
+                    economy: [
+                        "经济局的主力武器",
+                        "性价比极高的全自动武器",
+                        "适合第二局强起",
+                        "可对抗全装备敌人"
+                    ],
+                    situation: [
+                        "适合狭窄通道和室内战斗",
+                        "不擅长中远距离对枪",
+                        "移动中射击效果良好",
+                        "换弹速度较快"
+                    ]
+                }
+            },
+            4: {
+                name: "幻影",
+                description: "全自动步枪，消音且精准。适合中远距离战斗，弹道稳定易于控制，是防守方的常用武器。",
+                image: "https://images.unsplash.com/photo-1585773690161-62f2f8f6c6b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                price: "2900",
+                type: "步枪",
+                stats: [
+                    { label: "伤害", value: "39" },
+                    { label: "射速", value: "11发/秒" },
+                    { label: "弹匣容量", value: "30发" },
+                    { label: "备弹", value: "90发" },
+                    { label: "护甲穿透", value: "高" },
+                    { label: "移动速度", value: "5.4米/秒" }
+                ],
+                attributes: [
+                    "消音器降低开火音量",
+                    "弹道稳定易于控制",
+                    "中远距离精度高",
+                    "穿墙伤害衰减较小",
+                    "防守方的理想武器"
+                ],
+                damage: [
+                    { range: "0-15米", head: "156", body: "39", legs: "33" },
+                    { range: "15-30米", head: "140", body: "35", legs: "30" },
+                    { range: "30-50米", head: "124", body: "31", legs: "26" }
+                ],
+                tips: {
+                    attack: [
+                        "适合中远距离精确射击",
+                        "利用消音特性进行隐蔽攻击",
+                        "点射和连发结合使用",
+                        "控制后坐力进行压枪"
+                    ],
+                    economy: [
+                        "全装备局的标准选择",
+                        "适合防守方的经济分配",
+                        "可搭配轻型护甲使用",
+                        "经济充足时的优先选择"
+                    ],
+                    situation: [
+                        "适合控制地图关键通道",
+                        "消音特性适合防守方",
+                        "穿墙能力强",
+                        "需要一定的压枪技巧"
+                    ]
+                }
+            },
+            5: {
+                name: "狂怒",
+                description: "全自动步枪，威力大但后坐力高。适合中距离战斗，爆头伤害高，是进攻方的常用武器。",
+                image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                price: "2900",
+                type: "步枪",
+                stats: [
+                    { label: "爆头伤害", value: "115" },
+                    { label: "射速", value: "9.75发/秒" },
+                    { label: "弹匣容量", value: "25发" },
+                    { label: "备弹", value: "75发" },
+                    { label: "护甲穿透", value: "高" },
+                    { label: "移动速度", value: "5.4米/秒" }
+                ],
+                attributes: [
+                    "高爆头伤害",
+                    "后坐力较大但可控",
+                    "穿墙能力强",
+                    "适合中距离战斗",
+                    "进攻方的理想武器"
+                ],
+                damage: [
+                    { range: "0-30米", head: "115", body: "46", legs: "39" },
+                    { range: "30-50米", head: "103", body: "41", legs: "35" }
+                ],
+                tips: {
+                    attack: [
+                        "瞄准头部以获得最大收益",
+                        "练习压枪控制后坐力",
+                        "适合快速突击",
+                        "配合闪光弹使用效果更佳"
+                    ],
+                    economy: [
+                        "全装备局的标准选择",
+                        "适合进攻方的经济分配",
+                        "通常搭配重型护甲",
+                        "经济充足时的优先选择"
+                    ],
+                    situation: [
+                        "适合突破和进攻",
+                        "爆头可以快速消灭敌人",
+                        "需要较好的枪法基础",
+                        "不适合远距离精确射击"
+                    ]
+                }
+            },
+            6: {
+                name: "战神",
+                description: "栓动狙击步枪，一击必杀任何距离的敌人。开镜后移动速度极慢，但威力足以改变战局。",
+                image: "https://images.unsplash.com/photo-1585773966157-2d6c3c3c3c3c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                price: "4700",
+                type: "狙击枪",
+                stats: [
+                    { label: "身体伤害", value: "255" },
+                    { label: "射速", value: "0.6发/秒" },
+                    { label: "弹匣容量", value: "5发" },
+                    { label: "备弹", value: "10发" },
+                    { label: "护甲穿透", value: "极高" },
+                    { label: "移动速度", value: "4.6米/秒" }
+                ],
+                attributes: [
+                    "一击必杀任何距离",
+                    "开镜后移动速度极慢",
+                    "高倍镜提供极佳视野",
+                    "换弹速度较慢",
+                    "最昂贵的武器之一"
+                ],
+                damage: [
+                    { range: "任何距离", head: "一击必杀", body: "255", legs: "217" }
+                ],
+                tips: {
+                    attack: [
+                        "控制地图关键通道",
+                        "为团队提供安全空间",
+                        "预瞄常见敌人位置",
+                        "快速切枪以应对近战"
+                    ],
+                    economy: [
+                        "最昂贵的武器选择",
+                        "需要团队经济支持",
+                        "通常需要队友提供信息",
+                        "高风险高回报的选择"
+                    ],
+                    situation: [
+                        "适合开阔地图和长通道",
+                        "需要队友保护和信息",
+                        "不适合近距离战斗",
+                        "可以改变战局走向"
+                    ]
+                }
+            },
+            7: {
+                name: "奥丁",
+                description: "全自动机枪，弹匣容量大且穿透力强。适合压制射击和穿墙攻击，但移动速度慢且精度较低。",
+                image: "https://images.unsplash.com/photo-1585773966157-2d6c3c3c3c3c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                price: "3200",
+                type: "重型武器",
+                stats: [
+                    { label: "伤害", value: "38" },
+                    { label: "射速", value: "12-15.6发/秒" },
+                    { label: "弹匣容量", value: "100发" },
+                    { label: "备弹", value: "200发" },
+                    { label: "护甲穿透", value: "极高" },
+                    { label: "移动速度", value: "5.13米/秒" }
+                ],
+                attributes: [
+                    "全游戏最大弹匣容量",
+                    "穿墙伤害几乎无衰减",
+                    "射击一段时间后射速增加",
+                    "移动速度较慢",
+                    "精度较低但压制力强"
+                ],
+                damage: [
+                    { range: "0-30米", head: "95", body: "38", legs: "32" },
+                    { range: "30-50米", head: "76", body: "30", legs: "26" }
+                ],
+                tips: {
+                    attack: [
+                        "适合压制射击和穿墙攻击",
+                        "利用高弹容量持续开火",
+                        "瞄准身体区域而非头部",
+                        "配合烟雾弹推进"
+                    ],
+                    economy: [
+                        "经济充足时的特殊选择",
+                        "适合特定战术和地图",
+                        "通常需要队友配合",
+                        "不是常规经济选择"
+                    ],
+                    situation: [
+                        "适合狭窄通道和防守点位",
+                        "穿墙能力强，可攻击掩体后敌人",
+                        "移动速度慢，容易成为目标",
+                        "压制火力可以控制区域"
+                    ]
+                }
+            }
+        };
+    </script>
+
+    <script>
+        // 初始化武器网格
+        document.addEventListener('DOMContentLoaded', function() {
+            const weaponGrid = document.getElementById('weapon-grid');
+            const weaponModal = document.getElementById('weapon-modal');
+            const closeModal = document.getElementById('close-modal');
+            
+            // 导航高亮效果
+            const navLinks = document.querySelectorAll('.nav-link');
+            const currentPage = window.location.pathname.split('/').pop() || 'weapons.html';
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+                
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 武器筛选
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    filterWeapons(filter);
+                });
+            });
+            
+            // 筛选武器函数
+            function filterWeapons(filter) {
+                const weaponCards = document.querySelectorAll('.weapon-card');
+                
+                weaponCards.forEach(card => {
+                    const weaponType = card.dataset.type;
+                    
+                    if (filter === 'all' || weaponType === filter) {
+                        card.style.display = 'block';
+                        // 添加淡入动画
+                        card.classList.add('fade-in');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            // 打开武器详情模态框
+            function openWeaponModal(weaponId) {
+                const weapon = weaponsData[weaponId];
+                if (!weapon) return;
+                
+                // 设置武器基本信息
+                document.getElementById('modal-weapon-name').textContent = weapon.name;
+                document.getElementById('modal-weapon-desc').textContent = weapon.description;
+                document.getElementById('modal-weapon-img').src = weapon.image;
+                
+                // 渲染武器数据
+                const detailStats = document.getElementById('detail-stats');
+                detailStats.innerHTML = '';
+                
+                weapon.stats.forEach(stat => {
+                    const statEl = document.createElement('div');
+                    statEl.className = 'detail-stat';
+                    
+                    statEl.innerHTML = `
+                        <h4>${stat.label}</h4>
+                        <p>${stat.value}</p >
+                    `;
+                    
+                    detailStats.appendChild(statEl);
+                });
+                
+                // 渲染武器特性
+                const attributeList = document.getElementById('attribute-list');
+                attributeList.innerHTML = '';
+                
+                weapon.attributes.forEach(attribute => {
+                    const li = document.createElement('li');
+                    li.textContent = attribute;
+                    attributeList.appendChild(li);
+                });
+                
+                // 渲染伤害数据
+                const damageTable = document.getElementById('damage-table');
+                damageTable.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th>距离</th>
+                            <th>头部伤害</th>
+                            <th>身体伤害</th>
+                            <th>腿部伤害</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${weapon.damage.map(dmg => `
+                            <tr>
+                                <td>${dmg.range}</td>
+                                <td>${dmg.head}</td>
+                                <td>${dmg.body}</td>
+                                <td>${dmg.legs}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                `;
+                
+                // 渲染使用建议
+                const usageTips = document.getElementById('usage-tips');
+                usageTips.innerHTML = '';
+                
+                const tipTypes = [
+                    { type: 'attack', title: '进攻策略', icon: 'fa-fist-raised' },
+                    { type: 'economy', title: '经济考量', icon: 'fa-coins' },
+                    { type: 'situation', title: '适用场景', icon: 'fa-map-marked-alt' }
+                ];
+                
+                tipTypes.forEach(tipType => {
+                    const tipCard = document.createElement('div');
+                    tipCard.className = `tip-card ${tipType.type}`;
+                    
+                    let tipsHtml = '';
+                    if (weapon.tips[tipType.type]) {
+                        tipsHtml = weapon.tips[tipType.type].map(tip => `
+                            <li>${tip}</li>
+                        `).join('');
+                    }
+                    
+                    tipCard.innerHTML = `
+                        <h3><i class="fas ${tipType.icon}"></i> ${tipType.title}</h3>
+                        <ul>${tipsHtml}</ul>
+                    `;
+                    
+                    usageTips.appendChild(tipCard);
+                });
+                
+                // 显示模态框
+                weaponModal.classList.add('modal-show');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // 绑定武器卡片点击事件
+            document.querySelectorAll('.weapon-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const weaponId = this.dataset.id;
+                    openWeaponModal(weaponId);
+                });
+            });
+            
+            // 关闭武器详情模态框
+            closeModal.addEventListener('click', () => {
+                weaponModal.classList.remove('modal-show');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // 点击模态框外部关闭
+            weaponModal.addEventListener('click', (e) => {
+                if (e.target === weaponModal) {
+                    weaponModal.classList.remove('modal-show');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // 滚动时头部透明度变化
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.98)';
+                } else {
+                    header.style.backgroundColor = 'rgba(12, 12, 21, 0.95)';
+                }
+            });
+            
+            // 添加滚动动画
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.weapon-card, .category-card, .comparison-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
